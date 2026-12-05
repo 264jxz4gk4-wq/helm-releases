@@ -21,7 +21,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install pyinstaller flask rumps pillow requests zeroconf pyobjc-framework-ServiceManagement
+          pip install pyinstaller flask rumps pillow requests zeroconf pyobjc-framework-ServiceManagement "paramiko>=3.4,<4"
 
       - name: Build Mac app
         run: |
@@ -52,6 +52,8 @@ jobs:
           "
           pyinstaller --windowed --name "Helm" \
             --add-data "ui:ui" \
+            --add-data "HelmFrame.apk:." \
+            --add-data "samsung_ca:samsung_ca" \
             menubar.py --noconfirm
           cd dist && zip -r ../HelmMac.zip Helm.app
 
@@ -75,7 +77,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install pyinstaller flask rumps pillow requests zeroconf pyobjc-framework-ServiceManagement
+          pip install pyinstaller flask rumps pillow requests zeroconf pyobjc-framework-ServiceManagement "paramiko>=3.4,<4"
 
       - name: Build Mac app
         run: |
@@ -106,6 +108,8 @@ jobs:
           "
           pyinstaller --windowed --name "Helm" \
             --add-data "ui:ui" \
+            --add-data "HelmFrame.apk:." \
+            --add-data "samsung_ca:samsung_ca" \
             menubar.py --noconfirm
           cd dist && zip -r ../HelmMacIntel.zip Helm.app
 
@@ -127,7 +131,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install pyinstaller flask pystray pillow requests
+          pip install pyinstaller flask pystray pillow requests "paramiko>=3.4,<4"
 
       - name: Download ADB for Windows
         run: |
@@ -141,6 +145,8 @@ jobs:
         run: |
           pyinstaller --windowed --name "Helm" `
             --add-data "ui;ui" `
+            --add-data "HelmFrame.apk;." `
+            --add-data "samsung_ca;samsung_ca" `
             menubar_windows.py --noconfirm
           copy adb.exe dist\Helm\adb.exe
           copy AdbWinApi.dll dist\Helm\AdbWinApi.dll

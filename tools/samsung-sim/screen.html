@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulated Samsung TV</title>
+<style>
+  :root { --bg:#07080b; --panel:#12141a; --line:#ffffff14; --text:#eef0f4; --dim:#8a91a0; --blue:#4b7bff; --ok:#3dd68c; --bad:#ff6b6b; --warn:#f5b841; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font:14px/1.45 -apple-system,"Segoe UI",Roboto,sans-serif; padding:16px; }
+  .wrap { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:16px; max-width:1300px; margin:0 auto; }
+  @media (max-width:900px){ .wrap { grid-template-columns:1fr; } }
+  .sim-tag { font-size:11px; color:var(--warn); letter-spacing:.06em; text-transform:uppercase; margin-bottom:6px; }
+  h1 { font-size:16px; font-weight:600; margin-bottom:10px; }
+  /* the TV */
+  .bezel { background:#000; border-radius:14px; padding:10px; box-shadow:0 0 0 1px #222, 0 20px 60px #000c; }
+  .screen { position:relative; aspect-ratio:16/9; border-radius:4px; overflow:hidden;
+            background:radial-gradient(1200px 600px at 20% 0%, #1b2a55 0%, #0b0f1c 55%, #05060a 100%); }
+  .screen.off { background:#000; }
+  .clock { position:absolute; top:4%; right:4%; font-size:clamp(14px,2.2vw,26px); font-weight:300; color:#fffc; }
+  .brand { position:absolute; top:4%; left:4%; font-size:clamp(12px,1.6vw,18px); color:#fff9; letter-spacing:.2em; }
+  .row { position:absolute; left:4%; right:4%; bottom:8%; display:flex; gap:1.2%; overflow:hidden; }
+  .tile { flex:0 0 13%; aspect-ratio:16/10; border-radius:8px; display:flex; align-items:flex-end; padding:6px 8px;
+          font-size:clamp(9px,1.1vw,13px); font-weight:600; color:#fff; background:#ffffff14; border:1px solid #ffffff1a; }
+  .tile.side { border-color:var(--ok); box-shadow:0 0 0 2px #3dd68c33; }
+  .tile.on { outline:3px solid #fff; }
+  .row-title { position:absolute; left:4%; bottom:calc(8% + 9vw); font-size:clamp(11px,1.3vw,15px); color:#fffa; }
+  .app-run { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+             background:linear-gradient(135deg,#1d1f2b,#0c0d12); }
+  .app-run .nm { font-size:clamp(22px,4vw,48px); font-weight:700; }
+  .app-run .sub { color:var(--dim); font-size:clamp(11px,1.3vw,15px); }
+  .standby { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#333; font-size:13px; }
+  .typed { position:absolute; left:50%; top:16%; transform:translateX(-50%); background:#ffffffee; color:#111; padding:6px 14px;
+           border-radius:6px; font-size:clamp(12px,1.5vw,18px); min-width:30%; text-align:center; }
+  /* pairing prompt, like the real one */
+  .prompt { position:absolute; inset:0; background:#000a; display:flex; align-items:center; justify-content:center; }
+  .prompt .box { background:#22252f; border-radius:10px; padding:22px 26px; width:min(80%,520px); text-align:center; }
+  .prompt h2 { font-size:clamp(14px,1.8vw,20px); margin-bottom:6px; }
+  .prompt p { color:#cfd3dc; font-size:clamp(11px,1.2vw,14px); margin-bottom:16px; }
+  .prompt .btns { display:flex; gap:10px; justify-content:center; }
+  /* side panel */
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:12px; }
+  .card h3 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); margin-bottom:10px; }
+  .kv { display:grid; grid-template-columns:110px 1fr; gap:4px 8px; font-size:13px; }
+  .kv span:nth-child(odd) { color:var(--dim); }
+  .kv code { font-size:12px; word-break:break-all; }
+  button { font:inherit; cursor:pointer; border:0; border-radius:8px; padding:8px 12px; background:#ffffff14; color:var(--text); }
+  button.pri { background:var(--blue); color:#fff; }
+  button.bad { background:#ff6b6b22; color:var(--bad); }
+  input[type=text] { font:inherit; background:#0b0c10; border:1px solid var(--line); color:var(--text); border-radius:8px; padding:8px; width:100%; }
+  .line { display:flex; gap:8px; align-items:center; margin-top:8px; flex-wrap:wrap; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:99px; font-size:11px; font-weight:700; }
+  .pill.ok { background:#3dd68c22; color:var(--ok); } .pill.off { background:#ffffff14; color:var(--dim); } .pill.warn { background:#f5b84122; color:var(--warn); }
+  .log { margin-top:16px; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; font:12px/1.5 ui-monospace,Menlo,monospace;
+         height:240px; overflow:auto; }
+  .log div span { color:var(--dim); margin-right:8px; }
+  .log .k-install { color:#9fd0ff; } .log .k-pairing { color:var(--warn); } .log .k-sdb { color:#c5a6ff; } .log .k-key { color:#cfd3dc; }
+  .log .fail { color:var(--bad); }
+  .hint { color:var(--dim); font-size:12px; margin-top:6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <div class="sim-tag">Simulated for testing &middot; Helm</div>
+    <h1 id="title">Samsung TV</h1>
+    <div class="bezel"><div class="screen" id="screen"></div></div>
+    <div class="log" id="log"></div>
+  </div>
+  <div>
+    <div class="card">
+      <h3>This TV</h3>
+      <div class="kv" id="facts"></div>
+    </div>
+    <div class="card">
+      <h3>Developer mode <span id="dev-pill"></span></h3>
+      <div class="hint">On a real TV: Apps, then press 1&nbsp;2&nbsp;3&nbsp;4&nbsp;5 on the remote.</div>
+      <div class="line"><label><input type="checkbox" id="dev-on"> Developer mode</label></div>
+      <div class="line"><input type="text" id="dev-ip" placeholder="Host PC IP"></div>
+      <div class="line"><button onclick="saveDev()">OK</button><button class="pri" onclick="post('/sim/restart')">Restart TV</button></div>
+      <div class="hint" id="dev-note"></div>
+    </div>
+    <div class="card">
+      <h3>Power &amp; remote</h3>
+      <div class="line">
+        <button onclick="post('/sim/power',{on:true})">Turn on</button>
+        <button onclick="post('/sim/power',{on:false})">Standby</button>
+        <button onclick="post('/sim/forget-pairings')">Forget paired devices</button>
+      </div>
+      <div class="line"><label><input type="checkbox" id="auto" onchange="post('/sim/auto-allow',{on:this.checked})"> Allow new remotes automatically</label></div>
+      <div class="hint" id="paired"></div>
+    </div>
+  </div>
+</div>
+<script>
+let state = null, devDirty = false;
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+async function post(path, body) {
+  await fetch(path, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body || {}) });
+  refresh();
+}
+function saveDev() {
+  devDirty = false;
+  post('/sim/devmode', { on: document.getElementById('dev-on').checked, ip: document.getElementById('dev-ip').value.trim() });
+}
+document.getElementById('dev-on').addEventListener('change', () => devDirty = true);
+document.getElementById('dev-ip').addEventListener('input', () => devDirty = true);
+
+function render() {
+  const s = state;
+  document.getElementById('title').textContent = s.name + ' · Tizen ' + s.tizen;
+  const sc = document.getElementById('screen');
+  sc.className = 'screen' + (s.power === 'on' ? '' : ' off');
+  let h = '';
+  if (s.power !== 'on') {
+    h = '<div class="standby">standby</div>';
+  } else {
+    h += '<div class="brand">SAMSUNG</div><div class="clock">' + new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}) + '</div>';
+    if (s.screen.indexOf('app:') === 0) {
+      h += '<div class="app-run"><div class="nm">' + esc(s.screen_name) + '</div><div class="sub">running · ' + esc(s.screen.slice(4)) + '</div></div>';
+    } else {
+      h += '<div class="row-title">Apps</div><div class="row">' + s.apps.map(a =>
+        '<div class="tile' + (a.app_type === 4 ? ' side' : '') + '">' + esc(a.name) + '</div>').join('') + '</div>';
+    }
+    if (s.typed) h += '<div class="typed">' + esc(s.typed) + '</div>';
+    if (s.pairing.length) {
+      const p = s.pairing[0];
+      h += '<div class="prompt"><div class="box"><h2>Allow ' + esc(p.name) + ' to connect?</h2>' +
+           '<p>An external device is trying to connect to the TV.</p><div class="btns">' +
+           '<button class="pri" id="allow" onclick="post(\'/sim/pairing\',{id:\'' + p.id + '\',allow:true})">Allow</button>' +
+           '<button id="deny" onclick="post(\'/sim/pairing\',{id:\'' + p.id + '\',allow:false})">Deny</button></div></div></div>';
+    }
+  }
+  sc.innerHTML = h;
+  document.getElementById('facts').innerHTML = [
+    ['Model', s.model], ['IP', s.ip], ['DUID', '<code>' + esc(s.duid) + '</code>'], ['MAC', s.mac],
+    ['Power', s.power], ['sdb', s.sdb_connected ? 'a computer is connected' : 'idle']]
+    .map(([k, v]) => '<span>' + k + '</span><span>' + (k === 'DUID' ? v : esc(v)) + '</span>').join('');
+  const a = s.dev_active;
+  document.getElementById('dev-pill').innerHTML = a.on ? '<span class="pill ok">ON</span>' : '<span class="pill off">OFF</span>';
+  if (!devDirty) {
+    document.getElementById('dev-on').checked = s.dev_setting.on;
+    document.getElementById('dev-ip').value = s.dev_setting.ip;
+  }
+  document.getElementById('dev-note').innerHTML = s.needs_restart
+    ? '<span class="pill warn">Restart needed</span> The new setting applies after the TV restarts.'
+    : (a.on ? 'Accepting installs from ' + esc(a.ip) : '');
+  document.getElementById('paired').textContent = s.paired.length ? 'Paired: ' + s.paired.join(', ') : 'No remotes paired yet';
+  const log = document.getElementById('log');
+  const atBottom = log.scrollTop + log.clientHeight >= log.scrollHeight - 4;
+  log.innerHTML = s.events.map(e => '<div class="k-' + e.kind + (/FAILED|Refused/.test(e.text) ? ' fail' : '') + '"><span>' +
+    e.t + ' ' + e.kind + '</span>' + esc(e.text) + '</div>').join('');
+  if (atBottom) log.scrollTop = log.scrollHeight;
+}
+async function refresh() {
+  try { state = await (await fetch('/sim/state')).json(); render(); } catch (e) {}
+}
+setInterval(refresh, 700);
+refresh();
+</script>
+</body>
+</html>

@@ -15,6 +15,52 @@ import socket
 import concurrent.futures
 from flask import Flask, request, jsonify, send_from_directory
 from zeroconf import ServiceInfo, Zeroconf
+import apkinfo
+import photos
+import samsung
+import lg
+import roku
+import tvcommon
+import tvapps
+import easyconnect
+
+
+def _use_mac_trust_store():
+    """Make https downloads verify against certificates this Mac trusts.
+
+    The packaged app's Python looks for its certificate list in a folder that
+    only exists on the computer Helm was built on, so on other Macs every
+    https download failed with CERTIFICATE_VERIFY_FAILED ("unable to get local
+    issuer certificate"). This loads the Mac's own root certificates instead.
+    Verification stays on; only the list of trusted authorities changes."""
+    import ssl
+    try:
+        if ssl.create_default_context().cert_store_stats().get('x509_ca', 0) > 0:
+            return  # this Python already has a working certificate list
+    except Exception:
+        pass
+    pem = ''
+    for keychain in ('/System/Library/Keychains/SystemRootCertificates.keychain',
+                     '/Library/Keychains/System.keychain'):
+        try:
+            out = subprocess.run(['/usr/bin/security', 'find-certificate', '-a', '-p', keychain],
+                                 capture_output=True, text=True, timeout=20)
+            if out.returncode == 0:
+                pem += out.stdout
+        except Exception:
+            pass
+    if 'BEGIN CERTIFICATE' not in pem:
+        return
+    def _context(*args, **kwargs):
+        ctx = ssl.create_default_context(*args, **kwargs)
+        try:
+            ctx.load_verify_locations(cadata=pem)
+        except Exception:
+            pass
+        return ctx
+    ssl._create_default_https_context = _context
+
+_use_mac_trust_store()
 
 def resource_path(relative_path):
     if hasattr(sys, '_MEIPASS'):
@@ -22,7 +68,7 @@ def resource_path(relative_path):
     return os.path.join(BASE_DIR, relative_path)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 UI_DIR = os.path.join(BASE_DIR, 'ui')
-CURRENT_VERSION = "1.3.11"
+CURRENT_VERSION = "1.3.12"
 VERSION_URL = "https://raw.githubusercontent.com/264jxz4gk4-wq/helm-releases/main/version.json"
 PORT = 5001
 
@@ -57,6 +103,9 @@ def validate_adb_command(raw):
     if args[i] not in ALLOWED_ADB_SUBCOMMANDS:
         return False, None, 'adb subcommand not allowed: %s' % args[i]
     return True, args, None
+
+APP_INFO_CACHE = os.path.join(os.path.expanduser('~'), '.helm', 'appinfo')
+APP_INFO_LOCK = threading.Lock()
 
 LAUNCH_AGENT_PATH = os.path.expanduser('~/Library/LaunchAgents/com.helm.server.plist')
 
@@ -217,17 +266,74 @@ def adb_route():
             # Follow redirects (needed for mirror-based URLs like mirrors.kodi.tv)
             import urllib.request as _ur
             opener = _ur.build_opener(_ur.HTTPRedirectHandler())
+            # Some download sites refuse Python's default "Python-urllib" label.
+            opener.addheaders = [('User-Agent', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Helm/' + CURRENT_VERSION)]
             with opener.open(url, timeout=60) as resp, open(tmp.name, 'wb') as f:
                 f.write(resp.read())
-            result = subprocess.run(
-                [adb, '-s', f'{ip}:5555', 'install', '-r', tmp.name],
-                capture_output=True, text=True, timeout=120
-            )
+            # Check it's really an app (or a split-APK bundle), install it,
+            # then confirm the TV actually has it before reporting success.
+            result = apkinfo.install_download(adb, f'{ip}:5555', tmp.name)
             os.unlink(tmp.name)
-            return jsonify({'output': result.stdout, 'error': result.stderr})
+            result.setdefault('output', '')
+            result.setdefault('error', '')
+            return jsonify(result)
         except Exception as e:
-            return jsonify({'output': '', 'error': str(e)})
+            return jsonify({'success': False, 'output': '', 'error': "Couldn't download the app: %s" % e})
     return jsonify({'output': '', 'error': 'Unknown command'})
+
+@flask_app.route('/app-info', methods=['GET'])
+def app_info_route():
+    """Real name, icon and TV banner for an app installed on the TV."""
+    ip = request.args.get('ip', '')
+    pkg = request.args.get('pkg', '')
+    if not _IP_RE.match(ip) or not apkinfo.PKG_RE.match(pkg):
+        return jsonify({'error': 'invalid ip or package'}), 400
+    try:
+        with APP_INFO_LOCK:
+            info = apkinfo.get_app_info(find_adb() or 'adb', f'{ip}:5555', pkg, APP_INFO_CACHE)
+        return jsonify(info)
+    except apkinfo.ApkError as e:
+        return jsonify({'error': str(e)}), 404
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+# TV Photos (screensaver slideshow), see photos.py
+flask_app.register_blueprint(photos.make_blueprint(
+    get_adb=lambda: find_adb() or 'adb',
+    frame_apk_path=lambda: resource_path('HelmFrame.apk'),
+    data_dir=os.path.join(os.path.expanduser('~'), '.helm', 'photos'),
+    valid_ip=lambda ip: bool(_IP_RE.match(ip or '')),
+))
+
+# Samsung TVs (Tizen): remote, and app installs in developer mode. See samsung.py
+flask_app.register_blueprint(samsung.make_blueprint(
+    local_ip=get_local_ip,
+    data_dir=os.path.join(os.path.expanduser('~'), '.helm', 'samsung'),
+    ca_dir=resource_path('samsung_ca'),
+    send_magic_packet=lambda mac, ip=None: send_magic_packet(mac, ip),
+))
+# LG TVs (webOS) and Rokus: remotes, and homebrew installs in Developer Mode. See lg.py and roku.py
+flask_app.register_blueprint(lg.make_blueprint(
+    local_ip=get_local_ip,
+    data_dir=os.path.join(os.path.expanduser('~'), '.helm', 'lg'),
+    send_magic_packet=lambda mac, ip=None: send_magic_packet(mac, ip),
+))
+flask_app.register_blueprint(roku.make_blueprint(
+    data_dir=os.path.join(os.path.expanduser('~'), '.helm', 'roku'),
+    send_magic_packet=lambda mac, ip=None: send_magic_packet(mac, ip),
+))
+# Easier connecting: find TVs by name, pair with just the code, reconnect after restarts. See easyconnect.py
+flask_app.register_blueprint(easyconnect.make_blueprint(get_adb=lambda: find_adb() or 'adb'))
+# App updates and "Move to a new TV" for Android TVs. See tvapps.py
+flask_app.register_blueprint(tvapps.make_blueprint(
+    get_adb=lambda: find_adb() or 'adb',
+    data_dir=os.path.join(os.path.expanduser('~'), '.helm'),
+    valid_ip=lambda ip: bool(_IP_RE.match(ip or '')),
+    frame_apk_path=lambda: resource_path('HelmFrame.apk'),
+    photos_dir=os.path.join(os.path.expanduser('~'), '.helm', 'photos'),
+))
+flask_app.register_blueprint(tvcommon.make_identify_blueprint([
+    ('samsung', samsung.get_info), ('lg', lg.get_info), ('roku', roku.get_info)]))
 
 @flask_app.route('/scan-network', methods=['GET'])
 def scan_network_route():

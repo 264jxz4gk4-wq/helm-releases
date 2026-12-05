@@ -390,21 +390,106 @@
     .choice { width: calc(100% - 10px); }
     .remote { padding: 18px 18px 22px; }
   }
+
+  /* ---- TV Photos ---- */
+  .ph-status { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .ph-status .grow { flex: 1; min-width: 200px; }
+  .ph-drop { border: 1.5px dashed var(--line-2); border-radius: 16px; padding: 26px 16px; text-align: center; color: var(--text-2); margin-bottom: 14px; transition: border-color 0.15s, background 0.15s; cursor: pointer; }
+  .ph-drop .i { width: 26px; height: 26px; color: var(--primary); margin-bottom: 6px; }
+  .ph-drop.over { border-color: var(--primary); background: var(--primary-bg); }
+  .ph-drop b { display: block; font-size: 15px; margin-bottom: 2px; }
+  .ph-progress { height: 4px; border-radius: 2px; background: var(--card-3); overflow: hidden; margin-top: 12px; }
+  .ph-progress > div { height: 100%; background: var(--primary); width: 0; transition: width 0.2s; }
+  .ph-setting { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .ph-setting .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ph-setting .chips .filter-chip { margin-right: 0; }
+  .ph-setting:first-child { border-top: 0; padding-top: 0; }
+  .ph-setting .lbl { color: var(--text); font-weight: 500; }
+  .ph-grid-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+  .ph-grid-head h2 { white-space: nowrap; }
+  .ph-grid-head .acts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ph-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; }
+  @media (min-width: 700px) { .ph-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; } }
+  .ph-tile { position: relative; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden; background: var(--card-2); }
+  .ph-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ph-tile .date { position: absolute; left: 6px; bottom: 6px; font-size: 10px; font-weight: 700; background: rgba(0,0,0,0.6); padding: 2px 6px; border-radius: 6px; }
+  .ph-tile .sel { position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; background: rgba(0,0,0,0.35); display: none; align-items: center; justify-content: center; }
+  .ph-tile .sel .i { width: 13px; height: 13px; color: #fff; }
+  .ph-selecting .ph-tile { cursor: pointer; }
+  .ph-selecting .ph-tile .sel { display: flex; }
+  .ph-selecting .ph-tile:not(.on) img { opacity: 0.55; }
+  .ph-tile.on .sel { background: var(--primary); border-color: var(--primary); }
+  .ph-tile .rm { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; border-radius: 50%; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; }
+  .ph-tile .rm .i { width: 14px; height: 14px; color: #fff; }
+  .ph-tile:hover .rm { display: flex; }
+  .ph-selecting .ph-tile .rm { display: none !important; }
+
+  /* ---- Samsung mode: Samsung TVs get their own set of tools ---- */
+  .is-samsung .adb-only, .is-lg .adb-only, .is-roku .adb-only { display: none !important; }
+  body:not(.is-samsung) .samsung-only { display: none !important; }
+  body:not(.is-lg):not(.is-roku) .other-only { display: none !important; }
+  .tile.has-img { position: relative; overflow: hidden; }
+  .tile.has-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; background: var(--card-2); }
+  .app-card.dim { opacity: 0.6; }
+  .upd-notice { margin: 4px 0 12px; }
+  .pair-find { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 4px; padding: 10px 12px; border-radius: 10px; background: var(--card-2); color: var(--text-2); font-size: 13px; }
+  .pair-find .i { width: 16px; height: 16px; flex-shrink: 0; }
+  .pair-find.ok { color: var(--text); }
+  .pair-find.ok > .i { color: var(--ok); }
+  .pair-pick { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+  .pair-code { font-size: 22px; letter-spacing: 0.3em; text-align: center; height: 52px; }
+  .pair-manual { margin-top: 10px; font-size: 13px; color: var(--text-3); }
+  .pair-manual summary { cursor: pointer; }
+  .upd-ok { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-3); margin: 0 0 10px; }
+  .upd-ok .i { width: 16px; height: 16px; color: var(--ok); }
+  [data-upd]:empty { display: none; }
+  [data-upd] { margin-right: 6px; }
+  .rs-list { max-height: 300px; overflow: auto; }
+  .s-module input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--primary); flex-shrink: 0; }
+  .section-head .count { font-size: 13px; color: var(--text-3); font-weight: 600; margin-left: 6px; }
+  .s-status-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .s-status-row:first-of-type { border-top: 0; }
+  .s-status-row .grow { flex: 1; min-width: 0; }
+  .s-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; background: var(--text-3); }
+  .s-dot.ok { background: var(--ok); box-shadow: 0 0 0 3px var(--ok-bg); }
+  .s-dot.warn { background: var(--warn); box-shadow: 0 0 0 3px var(--warn-bg); }
+  .ip-big { font-family: "SF Mono", Menlo, Consolas, "Roboto Mono", monospace; font-size: 20px; font-weight: 600; color: var(--primary); letter-spacing: 0.02em; }
+  .s-tv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+  .s-tv-app { position: relative; }
+  .s-tv-open { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px; border-radius: 12px; background: var(--card-2); border: 1px solid var(--line); text-align: left; min-width: 0; transition: border-color 0.15s, background 0.15s; }
+  .s-tv-open:hover { border-color: var(--primary-dim); background: var(--card-3); }
+  .s-tv-app.added .s-tv-open { padding-right: 40px; }
+  .s-tv-app .nm { font-size: 13px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; }
+  .s-tv-app .sub { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+  .s-tv-app .meta { min-width: 0; flex: 1; }
+  .s-tv-rm { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); width: 30px; height: 30px; border-radius: 8px; color: var(--text-3); display: flex; align-items: center; justify-content: center; }
+  .s-tv-rm:hover { color: var(--bad); background: var(--bad-bg); }
+  .s-tv-rm .i { width: 16px; height: 16px; }
+  .s-module .grow { flex: 1; }
+  .s-module { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .s-module:first-of-type { border-top: 0; }
+  .s-module code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 12px; color: var(--primary); }
+  .s-job { margin-top: 6px; }
+  .s-job .bar { height: 6px; border-radius: 6px; background: var(--card-3); overflow: hidden; margin: 14px 0 8px; }
+  .s-job .bar > div { height: 100%; background: var(--primary); width: 0; transition: width 0.3s; }
+  .s-job .step { color: var(--text-2); font-size: 13px; }
+  @media (max-width: 600px) { .s-tv-grid { grid-template-columns: 1fr 1fr; gap: 6px; } .s-tv-open { padding: 8px; gap: 8px; } }
 </style>
 </head>
 <body class="conn-off">
 <nav class="sidebar" id="nav">
-  <div class="logo"><span class="logo-mark"><svg viewBox="20 20 68 68" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="54" cy="54" r="27.8" stroke-width="2.8"/><circle cx="54" cy="54" r="11.9" stroke-width="2"/><path stroke-width="1.8" d="M54 42.1V26.2M62.4 45.6l11.3-11.3M65.9 54h15.9M62.4 62.4l11.3 11.3M54 65.9v15.9M45.6 62.4L34.3 73.7M42.1 54H26.2M45.6 45.6L34.3 34.3"/><g fill="currentColor" stroke="none"><circle cx="54" cy="54" r="5.5"/><circle cx="54" cy="26.2" r="2.2"/><circle cx="73.7" cy="34.3" r="2.2"/><circle cx="81.8" cy="54" r="2.2"/><circle cx="73.7" cy="73.7" r="2.2"/><circle cx="54" cy="81.8" r="2.2"/><circle cx="34.3" cy="73.7" r="2.2"/><circle cx="26.2" cy="54" r="2.2"/><circle cx="34.3" cy="34.3" r="2.2"/></g></svg></span>Helm<span class="logo-ver">1.3.11</span></div>
+  <div class="logo"><span class="logo-mark"><svg viewBox="20 20 68 68" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="54" cy="54" r="27.8" stroke-width="2.8"/><circle cx="54" cy="54" r="11.9" stroke-width="2"/><path stroke-width="1.8" d="M54 42.1V26.2M62.4 45.6l11.3-11.3M65.9 54h15.9M62.4 62.4l11.3 11.3M54 65.9v15.9M45.6 62.4L34.3 73.7M42.1 54H26.2M45.6 45.6L34.3 34.3"/><g fill="currentColor" stroke="none"><circle cx="54" cy="54" r="5.5"/><circle cx="54" cy="26.2" r="2.2"/><circle cx="73.7" cy="34.3" r="2.2"/><circle cx="81.8" cy="54" r="2.2"/><circle cx="73.7" cy="73.7" r="2.2"/><circle cx="54" cy="81.8" r="2.2"/><circle cx="34.3" cy="73.7" r="2.2"/><circle cx="26.2" cy="54" r="2.2"/><circle cx="34.3" cy="34.3" r="2.2"/></g></svg></span>Helm<span class="logo-ver">1.3.12</span></div>
   <button class="nav-btn active" data-page="devices" onclick="showPage('devices', event)"><i data-icon="tv"></i><span class="nav-label">My TV</span></button>
   <button class="nav-btn" data-page="remote" onclick="showPage('remote', event)"><i data-icon="remote"></i><span class="nav-label">Remote</span></button>
   <button class="nav-btn" data-page="store" onclick="showPage('store', event)"><i data-icon="layout-grid"></i><span class="nav-label">Apps</span></button>
+  <button class="nav-btn adb-only" data-page="photos" onclick="showPage('photos', event)"><i data-icon="image"></i><span class="nav-label">Photos</span></button>
   <button class="nav-btn" data-page="guides" onclick="showPage('guides', event)"><i data-icon="book-open"></i><span class="nav-label">Help</span></button>
   <div class="side-foot">
     <div class="conn-pill"><span class="status-dot" id="status-dot"></span><span class="conn-text" id="status-text">Not connected</span></div>
   </div>
 </nav>
 <header class="topbar">
-  <div class="logo"><span class="logo-mark"><svg viewBox="20 20 68 68" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="54" cy="54" r="27.8" stroke-width="2.8"/><circle cx="54" cy="54" r="11.9" stroke-width="2"/><path stroke-width="1.8" d="M54 42.1V26.2M62.4 45.6l11.3-11.3M65.9 54h15.9M62.4 62.4l11.3 11.3M54 65.9v15.9M45.6 62.4L34.3 73.7M42.1 54H26.2M45.6 45.6L34.3 34.3"/><g fill="currentColor" stroke="none"><circle cx="54" cy="54" r="5.5"/><circle cx="54" cy="26.2" r="2.2"/><circle cx="73.7" cy="34.3" r="2.2"/><circle cx="81.8" cy="54" r="2.2"/><circle cx="73.7" cy="73.7" r="2.2"/><circle cx="54" cy="81.8" r="2.2"/><circle cx="34.3" cy="73.7" r="2.2"/><circle cx="26.2" cy="54" r="2.2"/><circle cx="34.3" cy="34.3" r="2.2"/></g></svg></span>Helm<span class="logo-ver">1.3.11</span></div>
+  <div class="logo"><span class="logo-mark"><svg viewBox="20 20 68 68" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="54" cy="54" r="27.8" stroke-width="2.8"/><circle cx="54" cy="54" r="11.9" stroke-width="2"/><path stroke-width="1.8" d="M54 42.1V26.2M62.4 45.6l11.3-11.3M65.9 54h15.9M62.4 62.4l11.3 11.3M54 65.9v15.9M45.6 62.4L34.3 73.7M42.1 54H26.2M45.6 45.6L34.3 34.3"/><g fill="currentColor" stroke="none"><circle cx="54" cy="54" r="5.5"/><circle cx="54" cy="26.2" r="2.2"/><circle cx="73.7" cy="34.3" r="2.2"/><circle cx="81.8" cy="54" r="2.2"/><circle cx="73.7" cy="73.7" r="2.2"/><circle cx="54" cy="81.8" r="2.2"/><circle cx="34.3" cy="73.7" r="2.2"/><circle cx="26.2" cy="54" r="2.2"/><circle cx="34.3" cy="34.3" r="2.2"/></g></svg></span>Helm<span class="logo-ver">1.3.12</span></div>
   <div class="conn-pill"><span class="status-dot"></span><span class="conn-text">Not connected</span></div>
 </header>
 
@@ -412,7 +497,7 @@
   <section class="page active" id="page-devices">
     <div class="page-head">
       <h1>My TV</h1>
-      <p class="subtitle">Connect to your Fire TV, Google TV or Android TV</p>
+      <p class="subtitle">Connect to your Fire TV, Google TV, Android TV, Samsung, LG or Roku</p>
     </div>
     <div id="connected-view" style="display:none">
       <div class="device-hero connected-card">
@@ -423,15 +508,19 @@
         </div>
         <div class="hero-actions">
           <button class="btn btn-sm btn-outline" onclick="disconnect()"><i data-icon="log-out"></i>Disconnect</button>
-          <button class="btn btn-sm btn-danger" onclick="reboot()"><i data-icon="rotate-cw"></i>Reboot</button>
+          <button class="btn btn-sm btn-danger adb-only" onclick="reboot()"><i data-icon="rotate-cw"></i>Reboot</button>
         </div>
       </div>
       <div class="quick-grid">
         <button class="quick" onclick="showPage('remote')"><i data-icon="remote"></i><span class="quick-title">Remote</span><span class="quick-sub">Control and type</span></button>
         <button class="quick" onclick="showPage('store')"><i data-icon="layout-grid"></i><span class="quick-title">Apps</span><span class="quick-sub">Add and remove</span></button>
-        <button class="quick" onclick="showPage('bloatware')"><i data-icon="sparkles"></i><span class="quick-title">Clean up</span><span class="quick-sub">Turn off junk</span></button>
-        <button class="quick" onclick="showPage('guides')"><i data-icon="book-open"></i><span class="quick-title">Help</span><span class="quick-sub">Step-by-step guides</span></button>
+        <button class="quick adb-only" onclick="showPage('bloatware')"><i data-icon="sparkles"></i><span class="quick-title">Clean up</span><span class="quick-sub">Turn off junk</span></button>
+        <button class="quick adb-only" onclick="showPage('photos')"><i data-icon="image"></i><span class="quick-title">Photos</span><span class="quick-sub">Your screensaver</span></button>
+        <button class="quick adb-only" onclick="moveSheet()"><i data-icon="arrow-right"></i><span class="quick-title">New TV?</span><span class="quick-sub">Move your apps</span></button>
       </div>
+      <div id="samsung-status" class="samsung-only"></div>
+      <div id="tv-status" class="other-only"></div>
+      <div id="stay-box" class="adb-only"></div>
       <div id="tuneups"></div>
       <div id="other-devices"></div>
     </div>
@@ -480,7 +569,7 @@
         <div class="remote" id="remote">
           <div class="r-row">
             <div class="r-key"><button class="rb rb-power" data-key="power" onclick="press('power', this)" title="Power"><i data-icon="power"></i></button><span class="rb-label">Power</span></div>
-            <div class="r-key"><button class="rb rb-sleep" id="sleep-btn" onclick="sleepKey(this)" title="Sleep timer"><i data-icon="moon"></i></button><span class="rb-label" id="sleep-label">Sleep</span></div>
+            <div class="r-key adb-only"><button class="rb rb-sleep" id="sleep-btn" onclick="sleepKey(this)" title="Sleep timer"><i data-icon="moon"></i></button><span class="rb-label" id="sleep-label">Sleep</span></div>
             <div class="r-key"><button class="rb" data-key="input" onclick="press('input', this)" title="Input"><i data-icon="log-in"></i></button><span class="rb-label">Input</span></div>
             <div class="r-key"><button class="rb" data-key="mute" onclick="press('mute', this)" title="Mute"><i data-icon="volume-x"></i></button><span class="rb-label">Mute</span></div>
           </div>
@@ -540,11 +629,92 @@
         <div class="grow"><div class="card-title-row"><i data-icon="tv"></i>On this TV</div><p class="card-sub" id="apps-subtitle">Apps you've added to your TV</p></div>
         <button class="btn btn-sm btn-outline" onclick="loadApps()"><i data-icon="refresh-cw"></i>Refresh</button>
       </div>
+      <div id="updates-box"></div>
       <div id="apps-list"><div class="empty">Connect to a TV first</div></div>
     </div>
     <h2 class="section-head">Get more apps</h2>
     <div class="filter-row" id="store-filters"></div>
     <div class="store-grid" id="store-list"></div>
+  </section>
+
+  <section class="page" id="page-samsung-apps">
+    <div class="page-head head-row">
+      <div>
+        <h1>Apps</h1>
+        <p class="subtitle" id="sapps-sub">On your Samsung TV</p>
+      </div>
+      <button class="btn btn-sm btn-outline" onclick="renderSamsungApps(true)" style="margin-top:10px"><i data-icon="refresh-cw"></i>Refresh</button>
+    </div>
+    <div id="sapps-ready"></div>
+    <div class="card on-tv-card">
+      <div class="card-title-row"><i data-icon="tv"></i>On this TV</div>
+      <p class="card-sub">Open any app on your TV. Apps Helm added can be removed here.</p>
+      <div id="sapps-tv" style="margin-top:10px"></div>
+    </div>
+    <h2 class="section-head">Add apps</h2>
+    <p class="card-sub" style="margin:-4px 0 14px">Apps people add to Samsung TVs, signed for your TV with your own free Samsung certificate.</p>
+    <div class="store-grid" id="sapps-catalog"></div>
+    <div class="card" id="sapps-modules"></div>
+    <div class="card">
+      <div class="card-title-row"><i data-icon="download"></i>Install your own app file</div>
+      <p class="card-sub">Have a Samsung TV app (a .wgt file)? Helm signs it for your TV and installs it.</p>
+      <div class="btn-row" style="margin-top:12px"><button class="btn btn-sm btn-outline" onclick="document.getElementById('wgt-input').click()">Choose a .wgt file</button></div>
+      <input type="file" id="wgt-input" accept=".wgt" style="display:none" onchange="samsungInstallFile(this.files[0]); this.value=''">
+    </div>
+  </section>
+
+  <section class="page" id="page-lg-apps">
+    <div class="page-head head-row">
+      <div>
+        <h1>Apps</h1>
+        <p class="subtitle" id="lgapps-sub">On your LG TV</p>
+      </div>
+      <button class="btn btn-sm btn-outline" onclick="renderLgApps(true)" style="margin-top:10px"><i data-icon="refresh-cw"></i>Refresh</button>
+    </div>
+    <div id="lgapps-ready"></div>
+    <div class="card on-tv-card">
+      <div class="card-title-row"><i data-icon="tv"></i>On this TV</div>
+      <p class="card-sub">Open any app on your TV. Homebrew apps Helm added can be removed here.</p>
+      <div id="lgapps-tv" style="margin-top:10px"></div>
+    </div>
+    <h2 class="section-head">Add homebrew apps</h2>
+    <p class="card-sub" style="margin:-4px 0 14px">From the webOS Homebrew project, installed in Developer Mode. Helm keeps Developer Mode on so they stay.</p>
+    <div class="store-grid" id="lgapps-catalog"></div>
+    <div id="lgapps-more"></div>
+    <div class="card">
+      <div class="card-title-row"><i data-icon="download"></i>Install your own app file</div>
+      <p class="card-sub">Have a webOS app (an .ipk file)? Helm installs it in Developer Mode.</p>
+      <div class="btn-row" style="margin-top:12px"><button class="btn btn-sm btn-outline" onclick="document.getElementById('ipk-input').click()">Choose an .ipk file</button></div>
+      <input type="file" id="ipk-input" accept=".ipk" style="display:none" onchange="otherInstallFile(this.files[0]); this.value=''">
+    </div>
+  </section>
+
+  <section class="page" id="page-roku-apps">
+    <div class="page-head head-row">
+      <div>
+        <h1>Apps</h1>
+        <p class="subtitle" id="rokuapps-sub">On your Roku</p>
+      </div>
+      <button class="btn btn-sm btn-outline" onclick="renderRokuApps(true)" style="margin-top:10px"><i data-icon="refresh-cw"></i>Refresh</button>
+    </div>
+    <div id="rokuapps-ready"></div>
+    <div class="card on-tv-card">
+      <div class="card-title-row"><i data-icon="tv"></i>On this Roku</div>
+      <p class="card-sub">Open any channel. The sideloaded one can be removed here.</p>
+      <div id="rokuapps-tv" style="margin-top:10px"></div>
+    </div>
+    <h2 class="section-head">Sideload a channel</h2>
+    <div id="rokuapps-slot"></div>
+    <div class="store-grid" id="rokuapps-catalog"></div>
+    <div class="card">
+      <div class="card-title-row"><i data-icon="download"></i>Install your own channel file</div>
+      <p class="card-sub">Have a Roku channel (a .zip file)? Helm sideloads it in Developer Mode.</p>
+      <div class="btn-row" style="margin-top:12px"><button class="btn btn-sm btn-outline" onclick="document.getElementById('zip-input').click()">Choose a .zip file</button></div>
+      <input type="file" id="zip-input" accept=".zip" style="display:none" onchange="otherInstallFile(this.files[0]); this.value=''">
+    </div>
+    <h2 class="section-head">From the Roku Channel Store</h2>
+    <p class="card-sub" style="margin:-4px 0 14px">Opens the channel's store page on your Roku, so you can add it there.</p>
+    <div class="card" id="rokuapps-store"></div>
   </section>
 
   <section class="page" id="page-bloatware">
@@ -559,6 +729,18 @@
     <div id="bloat-list"></div>
   </section>
 
+
+  <section class="page" id="page-photos">
+    <div class="page-head head-row">
+      <div>
+        <h1>TV Photos</h1>
+        <p class="subtitle" id="photos-sub">Your own photos as the TV's screensaver</p>
+      </div>
+      <button class="btn btn-sm btn-outline" onclick="renderPhotos()" style="margin-top:10px"><i data-icon="refresh-cw"></i>Refresh</button>
+    </div>
+    <div id="photos-body"></div>
+    <input type="file" id="photo-input" accept="image/*" multiple style="display:none" onchange="sendPhotoFiles(this.files); this.value=''">
+  </section>
 
   <section class="page" id="page-guides">
     <div class="page-head">
@@ -983,6 +1165,7 @@ let installedPackages = [];
  * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. */
 const ICONS = {
   tv: '<path d="m17 2-5 5-5-5"/><rect width="20" height="15" x="2" y="7" rx="2"/>',
+  image: '<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
   radio: '<path d="M16.247 7.761a6 6 0 0 1 0 8.478"/><path d="M19.075 4.933a10 10 0 0 1 0 14.134"/><path d="M4.925 19.067a10 10 0 0 1 0-14.134"/><path d="M7.753 16.239a6 6 0 0 1 0-8.478"/><circle cx="12" cy="12" r="2"/>',
   "shopping-bag": '<path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/>',
   "layout-grid": '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
@@ -1086,6 +1269,8 @@ const THEMES = {
   firetv:   { primary: '#FF7A45', icon: 'flame', label: 'Fire TV' },
   googletv: { primary: '#4C8DFF', icon: 'tv',    label: 'Google TV' },
   roku:     { primary: '#8B5CF6', icon: 'tv',    label: 'Roku' },
+  samsung:  { primary: '#1FA2FF', icon: 'tv',    label: 'Samsung TV' },
+  lg:       { primary: '#E4245C', icon: 'tv',    label: 'LG TV' },
   unknown:  { primary: '#5B8CFF', icon: 'tv',    label: 'Device' },
 };
 
@@ -1131,6 +1316,8 @@ const STORE = [
   // Streaming
   { name: 'Stremio', pkg: 'com.stremio.one', desc: 'Stream movies and TV — easiest setup', color: '#7B5BF5', category: 'Streaming',
     playstore: true },
+  { name: 'BackWhenTV', pkg: 'stream.backwhen', desc: 'Free retro cable TV with a 90s-style channel guide', color: '#B14AED', category: 'Streaming',
+    url: 'https://backwhen.stream/BackWhenTV.apk' },
   // YouTube
   { name: 'SmartTube', pkg: 'org.smarttube.stable', desc: 'YouTube without ads', color: '#E52D27', category: 'YouTube',
     url: 'https://github.com/yuliskov/SmartTube/releases/download/32.56s/SmartTube_stable_32.56_arm64-v8a.apk',
@@ -1142,6 +1329,10 @@ const STORE = [
     url: 'https://github.com/spocky/miproja1/releases/download/4.72/ProjectivyLauncher-4.72-c97-xda-release.apk',
     after: { label: 'Finish setup', fn: 'projectivySetup',
              why: "turn on the permissions Projectivy needs, so the Home button can open it and its notification badges work." } },
+  { name: 'Couch TV Home', pkg: 'app.couchtv.launcher', desc: 'Ad-free home screen with scenes, clock and weather', color: '#3A5A7A', category: 'Launchers',
+    url: 'https://github.com/Seagey/couch-tv/releases/latest/download/couch-tv-home.apk' },
+  { name: 'Couch TV On-TV', pkg: 'dev.couchtv.ontv', desc: 'Couch TV home plus a phone remote, no computer needed', color: '#3A5A7A', category: 'Launchers',
+    url: 'https://github.com/Seagey/couch-tv/releases/latest/download/couch-tv-ontv.apk' },
   // Games
   { name: 'Moonlight', pkg: 'com.limelight', desc: 'Stream games from your PC to the TV', color: '#565C64', category: 'Games',
     url: 'https://github.com/moonlight-stream/moonlight-android/releases/download/v12.2/app-nonRoot-release.apk' },
@@ -1178,6 +1369,41 @@ const GOOGLETV_BLOAT = [
 ];
 
 const GUIDES = [
+  { id: 'lg-devmode', section: 'lg', title: 'LG TVs: Developer Mode', icon: 'tv', color: '#E4245C', desc: 'Needed for homebrew apps. The remote works without it.', steps: [
+    { title: 'What you need', body: "An LG smart TV with webOS (2014 or later), on the same Wi-Fi as this computer. Helm's LG remote works right away: connect and choose Accept on the TV. Installing homebrew apps needs LG's free Developer Mode app and a free LG developer account." },
+    { title: 'Step 1: Make an LG developer account', body: 'On your phone or computer, go to webostv.developer.lge.com and create a free account (choose Sign in, then Create account).' },
+    { title: 'Step 2: Install Developer Mode on the TV', body: 'On the TV, open the LG Content Store (Apps), search for Developer Mode and install it. With the remote paired, Helm can open the store for you from the LG card on My TV.' },
+    { title: 'Step 3: Turn on Dev Mode Status', body: 'Open Developer Mode, sign in with your LG developer account and turn on Dev Mode Status. The TV restarts.' },
+    { title: 'Step 4: Key Server and passphrase', body: 'Open Developer Mode again and turn on Key Server. It shows a passphrase of 6 letters and numbers. Type it into Helm when asked. You can turn Key Server off again afterwards.' },
+    { title: 'Keeping it on', body: 'Developer Mode turns itself off after about 41 days (1000 hours), and the TV then deletes homebrew apps. Helm extends it every time it is connected to the TV, so leave "Keep Developer Mode on" switched on.' },
+  ]},
+  { id: 'lg-youtube', section: 'lg', title: 'LG TVs: YouTube AdFree and Homebrew Channel', icon: 'sparkles', color: '#E4245C', desc: 'Ad-free YouTube and a homebrew app store', steps: [
+    { title: 'YouTube AdFree', body: "YouTube with no ads and SponsorBlock. It replaces the TV's own YouTube app, so remove that first: press Home, open the apps row's edit mode, select YouTube and choose remove. Then install YouTube AdFree from Apps in Helm. Press the green button on the remote in YouTube AdFree for its settings." },
+    { title: 'Homebrew Channel', body: 'A homebrew app store on the TV itself: browse and update apps with the LG remote. Install it from Apps in Helm. Apps marked "Needs a rooted TV" only work on TVs that have been rooted, which Helm does not do.' },
+  ]},
+  { id: 'roku-devmode', section: 'roku', title: 'Rokus: Developer Mode', icon: 'tv', color: '#8B5CF6', desc: 'Needed to sideload channels. The remote works without it.', steps: [
+    { title: 'What you need', body: "Any Roku TV or Roku player, on the same Wi-Fi as this computer. Helm's Roku remote works right away. Sideloading needs Developer Mode, which every Roku has." },
+    { title: 'Step 1: Open Developer Settings', body: "On the Roku remote press Home 3 times, Up 2 times, then Right, Left, Right, Left, Right. Or connect Helm and choose Show me how on the Roku card: Helm presses them for you." },
+    { title: 'Step 2: Enable the installer', body: 'Choose Enable installer and restart, then agree to the license.' },
+    { title: 'Step 3: Choose a password', body: 'Pick a web server password and write it down. Helm asks for it once and keeps it on this computer. The Roku restarts.' },
+    { title: 'One channel at a time', body: 'A Roku holds one sideloaded channel. Installing another replaces it. It stays until you remove it or turn Developer Mode off.' },
+    { title: 'If Helm says the Roku is blocking it', body: 'Newer Rokus can block apps on the network. On the Roku: Settings, System, Advanced system settings, Control by mobile apps, Network access: choose Default or Permissive.' },
+  ]},
+  { id: 'samsung-devmode', section: 'samsung', title: 'Samsung TVs: Developer mode', icon: 'tv', color: '#1FA2FF', desc: 'Needed to install apps. The remote works without it.', steps: [
+    { title: 'What you need', body: 'A Samsung smart TV from 2017 or later (Tizen), on the same Wi-Fi as this computer. Helm\'s Samsung remote works right away: connect and choose Allow on the TV. Installing apps needs Developer mode, a hidden switch on every Samsung TV.' },
+    { title: 'Step 1: Open the Apps screen', body: 'Press Home on the TV remote and open Apps.' },
+    { title: 'Step 2: Type 1 2 3 4 5', body: 'With the Apps screen open, press 1, 2, 3, 4, 5 on the remote. Newer remotes have no number keys: press the 123 button to show a number pad on screen, then pick the numbers.' },
+    { title: 'Step 3: Turn Developer mode on', body: 'Switch Developer mode to On. In Host PC IP, type this computer\'s address (Helm shows it on the Samsung card on the My TV page and in Apps). Choose OK.' },
+    { title: 'Step 4: Restart the TV', body: 'Developer mode only starts after a full restart. Hold the power button on the remote until the TV turns off and back on, or unplug it for a minute. A normal off and on is not enough.' },
+    { title: 'Step 5: Install from Helm', body: 'Open Apps in Helm. The first install asks you to sign in to a free Samsung account: Samsung makes a signing certificate just for your TV. Helm keeps it on this computer and reuses it for every app and update.' },
+  ]},
+  { id: 'samsung-tizenbrew', section: 'samsung', title: 'Samsung TVs: TizenBrew and TizenTube', icon: 'sparkles', color: '#1FA2FF', desc: 'Ad-free YouTube and a homebrew app store', steps: [
+    { title: 'TizenTube on its own', body: 'Install TizenTube from Apps in Helm. It is ad-free YouTube with SponsorBlock, as a normal app on your TV. Nothing else to set up.' },
+    { title: 'TizenBrew, if you want modules', body: 'TizenBrew is a homebrew app store for Samsung TVs. Install it from Apps in Helm. It adds modules like TizenPortal and Stremio.' },
+    { title: 'Let TizenBrew run', body: 'TizenBrew talks to the TV itself, so it needs Developer mode\'s Host PC IP set to 127.0.0.1. Apps, then 1 2 3 4 5, change Host PC IP to 127.0.0.1, OK, then restart the TV.' },
+    { title: 'Add modules', body: 'Open TizenBrew, choose Add Module and select the text box. In Helm\'s Apps page, tap Type on TV next to a module and Helm types the name in for you.' },
+    { title: 'Installing more with Helm later', body: 'Helm installs over the network from this computer, so set Host PC IP back to this computer\'s address and restart the TV first. Switch it back to 127.0.0.1 afterwards for TizenBrew.' },
+  ]},
   { id: 'whatiskodi', section: 'stremio', title: 'Start Here: What\'s the Plan?', icon: 'compass', color: '#2980b9', desc: '2 minute overview — pick your path', steps: [
     { title: 'Two ways to stream — pick based on what you watch', body: 'This app can set up two different systems: Stremio (simple, looks like Netflix) or Kodi (more setup, but the only good option for live sports). Most people should start with Stremio below. If live sports are your main reason for being here, skip ahead to the Kodi section.' },
     { title: 'Why not just use Stremio for everything?', body: 'Stremio is great for movies and TV, but its live sports coverage is limited and less reliable than Kodi. If you want NFL, NBA, MLB, NHL, UFC, Boxing or Soccer, Kodi with The Crew addon is genuinely the better tool for that specific job.' },
@@ -1270,12 +1496,205 @@ function setStatus(state, text) {
   document.querySelectorAll('.conn-text').forEach(el => { el.textContent = text; });
 }
 
+
+// ---- TV Photos: photos as the TV screensaver (see photos.py and HelmFrame/) ----
+const PH_INTERVALS = [[5,'5s'],[10,'10s'],[15,'15s'],[30,'30s'],[60,'1m'],[300,'5m']];
+let phState = { status: null, photos: [], selecting: false, selected: [], sending: null };
+
+async function phGet(path) {
+  const r = await fetch(API + path);
+  if (!r.ok && r.status === 404) throw new Error('unsupported');
+  return r.json();
+}
+async function phPost(path, body) {
+  const r = await fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ ip: currentIp }, body || {})) });
+  let d = {};
+  try { d = await r.json(); } catch (e) { throw new Error('Unexpected reply from Helm'); }
+  if (!d.success) throw new Error(d.error || 'Something went wrong');
+  return d;
+}
+function phThumb(name) {
+  return API + '/photos/thumb?ip=' + encodeURIComponent(currentIp) + '&name=' + encodeURIComponent(name);
+}
+function phDate(d) {
+  if (!d) return '';
+  const dt = new Date(d + 'T12:00:00');
+  return dt.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+async function renderPhotos() {
+  const body = document.getElementById('photos-body');
+  if (!currentIp) { body.innerHTML = CONNECT_FIRST(); return; }
+  if (!phState.status) body.innerHTML = `<div class="loading">${icon('loader-circle', 'spin')}</div>`;
+  try {
+    phState.status = await phGet('/photos/status?ip=' + encodeURIComponent(currentIp));
+    phState.photos = phState.status.installed ? ((await phGet('/photos/list?ip=' + encodeURIComponent(currentIp))).photos || []) : [];
+  } catch (e) {
+    body.innerHTML = e.message === 'unsupported'
+      ? emptyState('image', 'TV Photos works with Helm on a Mac or Windows PC.')
+      : emptyState('circle-alert', "Couldn't reach the TV. Check it's on and connected.");
+    return;
+  }
+  phState.selected = phState.selected.filter(n => phState.photos.some(p => p.name === n));
+  phDraw();
+}
+
+function phDraw() {
+  const st = phState.status, body = document.getElementById('photos-body');
+  const n = phState.photos.length;
+  document.getElementById('photos-sub').textContent = st && st.installed ? `${n} photo${n === 1 ? '' : 's'} on the TV` : "Your own photos as the TV's screensaver";
+  if (!st.installed || !st.active) {
+    body.innerHTML = `<div class="card">
+      <div class="connect-hero"><div class="icon-tile">${icon('image')}</div><div>
+        <div class="card-title">Your photos as the screensaver</div>
+        <div class="card-sub">Helm puts a small slideshow app on your TV and makes it the screensaver. Then add photos here or from your phone, and they show up whenever the TV is idle.</div>
+      </div></div>
+      <div class="connect-actions"><button class="btn" id="ph-setup" onclick="phSetup()">${st.installed ? 'Turn on' : 'Set up on TV'}</button></div>
+    </div>`;
+    return;
+  }
+  const s = st.settings;
+  const sending = phState.sending;
+  body.innerHTML = `
+    <div class="card ph-status">
+      <span class="live-dot"></span>
+      <div class="grow"><b>Screensaver is showing your photos</b></div>
+      <button class="btn btn-sm" onclick="phPlay()">${icon('circle-play')}Play on TV now</button>
+      <button class="btn btn-sm btn-outline" onclick="phOff()">Turn off</button>
+    </div>
+    <div class="ph-drop" id="ph-drop" onclick="document.getElementById('photo-input').click()">
+      ${sending ? `${icon('loader-circle', 'spin')}<b>Sending ${Math.min(sending.done + 1, sending.total)} of ${sending.total}...</b><div class="ph-progress"><div style="width:${(sending.done / sending.total) * 100}%"></div></div>`
+        : `${icon('plus')}<b>Add photos</b>Click to choose, or drag photos here`}
+    </div>
+    <div class="card">
+      <div class="ph-setting"><span class="lbl">Each photo shows for</span>
+        <span class="chips">${PH_INTERVALS.map(([v, l]) => `<button class="filter-chip${s.interval === v ? ' active' : ''}" onclick="phSet({interval:${v}})">${l}</button>`).join('')}</span></div>
+      <div class="ph-setting"><span class="lbl">Shuffle</span>
+        <label class="toggle"><input type="checkbox" ${s.shuffle ? 'checked' : ''} onchange="phSet({shuffle:this.checked})"><span class="slider"></span></label></div>
+      <div class="ph-setting"><span class="lbl">Photos should</span>
+        <span class="chips"><button class="filter-chip${s.fit === 'fill' ? ' active' : ''}" onclick="phSet({fit:'fill'})">Fill the screen</button><button class="filter-chip${s.fit === 'fit' ? ' active' : ''}" onclick="phSet({fit:'fit'})">Show the whole photo</button></span></div>
+    </div>
+    ${n ? `<div class="ph-grid-head"><h2 class="section-head" style="margin:0">On the TV</h2>
+      <span class="acts">${phState.selecting
+        ? `${phState.selected.length ? `<button class="btn btn-sm btn-danger" onclick="phRemove(phState.selected)">${icon('trash-2')}Remove ${phState.selected.length}</button>` : ''}<button class="btn btn-sm btn-outline" onclick="phSelectAll()">All</button><button class="btn btn-sm btn-outline" onclick="phSelecting(false)">Done</button>`
+        : `<button class="btn btn-sm btn-outline" onclick="phSelecting(true)">Select</button>`}</span></div>
+    <div class="ph-grid${phState.selecting ? ' ph-selecting' : ''}">${phState.photos.map((p, i) => {
+      const on = phState.selected.indexOf(p.name) >= 0;
+      const showDate = p.date && (i === 0 || phState.photos[i - 1].date !== p.date);
+      return `<div class="ph-tile${on ? ' on' : ''}" onclick="phTap('${esc(p.name)}')">
+        <img loading="lazy" src="${esc(phThumb(p.name))}" alt="">
+        ${showDate ? `<span class="date">${esc(phDate(p.date))}</span>` : ''}
+        <span class="sel">${on ? icon('check') : ''}</span>
+        <button class="rm" title="Remove from TV" onclick="event.stopPropagation(); phRemove(['${esc(p.name)}'])">${icon('x')}</button>
+      </div>`;
+    }).join('')}</div>` : emptyState('image', 'No photos on the TV yet.')}`;
+  phWireDrop();
+}
+
+function phWireDrop() {
+  const drop = document.getElementById('ph-drop');
+  if (!drop || phState.sending) return;
+  drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
+  drop.ondragleave = () => drop.classList.remove('over');
+  drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); sendPhotoFiles(e.dataTransfer.files); };
+}
+
+async function phSetup() {
+  const b = document.getElementById('ph-setup');
+  if (b) { b.disabled = true; b.innerHTML = icon('loader-circle', 'spin') + 'Setting up...'; }
+  try { await phPost('/photos/setup'); toast('Your photos are now the TV screensaver', 'success'); }
+  catch (e) { toast(e.message, 'error'); }
+  renderPhotos();
+}
+async function phOff() {
+  if (!await askConfirm('Turn off TV Photos?', 'The TV goes back to its usual screensaver. Your photos stay on the TV, so you can turn this back on any time.', 'Turn off', true)) return;
+  try { await phPost('/photos/off'); toast('Back to the regular screensaver', 'success'); } catch (e) { toast(e.message, 'error'); }
+  renderPhotos();
+}
+async function phPlay() {
+  try { await phPost('/photos/play'); toast('Playing on the TV', 'success'); } catch (e) { toast(e.message, 'error'); }
+}
+async function phSet(change) {
+  Object.assign(phState.status.settings, change);
+  phDraw();
+  try { await phPost('/photos/settings', change); } catch (e) { toast(e.message, 'error'); }
+}
+function phSelecting(on) { phState.selecting = on; phState.selected = []; phDraw(); }
+function phSelectAll() { phState.selected = phState.photos.map(p => p.name); phDraw(); }
+function phTap(name) {
+  if (!phState.selecting) return;
+  const i = phState.selected.indexOf(name);
+  if (i >= 0) phState.selected.splice(i, 1); else phState.selected.push(name);
+  phDraw();
+}
+async function phRemove(names) {
+  names = names.slice();
+  const many = names.length === 1 ? 'this photo' : names.length + ' photos';
+  if (!await askConfirm('Remove ' + many + '?', "They'll be removed from the TV. The originals on your computer and phone aren't touched.", 'Remove', true)) return;
+  try { await phPost('/photos/delete', { names: names }); toast('Removed from the TV', 'success'); } catch (e) { toast(e.message, 'error'); }
+  phState.selecting = false; phState.selected = [];
+  renderPhotos();
+}
+
+// Read a file as base64. HEIC (iPhone) photos and very large ones are redrawn
+// as a JPEG first, using the browser's own decoder, so the server can read them.
+function phRead(file) {
+  return new Promise((resolve, reject) => {
+    const heic = /hei[cf]$/i.test(file.type) || /\.hei[cf]$/i.test(file.name);
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Couldn't open " + file.name));
+    if (!heic && file.size < 25 * 1024 * 1024) {
+      reader.onload = () => resolve({ data: String(reader.result).split(',')[1] });
+      reader.readAsDataURL(file);
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, 2048 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * scale); c.height = Math.round(img.naturalHeight * scale);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      resolve({ data: c.toDataURL('image/jpeg', 0.9).split(',')[1], taken: new Date(file.lastModified).toISOString() });
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error(file.name + " isn't a photo this computer can open")); };
+    img.src = url;
+  });
+}
+
+async function sendPhotoFiles(fileList) {
+  const files = [].slice.call(fileList || []).filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|webp|hei[cf]|gif|bmp|tiff?)$/i.test(f.name));
+  if (!files.length) return;
+  if (!currentIp) { toast('Connect to a TV first', 'error'); return; }
+  let failed = 0, last = '';
+  phState.sending = { done: 0, total: files.length };
+  phDraw();
+  for (let i = 0; i < files.length; i++) {
+    try {
+      const f = await phRead(files[i]);
+      await phPost('/photos/upload', { data: f.data, taken: f.taken });
+    } catch (e) { failed++; last = e.message; }
+    phState.sending.done = i + 1;
+    phDraw();
+  }
+  phState.sending = null;
+  if (!failed) toast(`${files.length} photo${files.length === 1 ? '' : 's'} sent to the TV`, 'success');
+  else toast(`${failed} of ${files.length} didn't send. ${last}`, 'error');
+  renderPhotos();
+}
+
 // Apps used to be two tabs (Store and My Apps) and Clean up was its own tab.
 // Old names still work; Clean up lights the My TV tab it belongs to.
 const PAGE_ALIAS = { apps: 'store' };
-const NAV_PARENT = { bloatware: 'devices' };
+const NAV_PARENT = { bloatware: 'devices', 'samsung-apps': 'store', 'lg-apps': 'store', 'roku-apps': 'store' };
 function showPage(page) {
   page = PAGE_ALIAS[page] || page;
+  if (page === 'store' && isSamsung()) page = 'samsung-apps';
+  if (page === 'samsung-apps' && !isSamsung()) page = 'store';
+  if (page === 'store' && isLg()) page = 'lg-apps';
+  if (page === 'store' && isRoku()) page = 'roku-apps';
+  if ((page === 'lg-apps' && !isLg()) || (page === 'roku-apps' && !isRoku())) page = 'store';
   const navPage = NAV_PARENT[page] || page;
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b => {
@@ -1291,6 +1710,10 @@ function showPage(page) {
     loadApps();
   }
   if (page === 'guides') renderGuides();
+  if (page === 'samsung-apps') renderSamsungApps();
+  if (page === 'lg-apps') renderLgApps();
+  if (page === 'roku-apps') renderRokuApps();
+  if (page === 'photos') renderPhotos();
   if (page === 'remote') { renderRemote(); sleepRefresh(); }
 }
 
@@ -1359,6 +1782,16 @@ async function openConnection(ip) {
   const conn = await adbRaw(`adb connect ${ip}:5555`);
   const connText = `${conn.output} ${conn.error}`.trim();
   if (!/connected to/i.test(connText) || /failed|unable|cannot|refused/i.test(connText)) {
+    // Newer TVs close 5555 when they restart; if Helm was paired, it reopens it.
+    if (!/unauthorized|authenticate/i.test(connText)) {
+      const fix = await tryFix(ip);
+      if (fix.success) return;
+      if (fix.kind === 'needs_pairing' || fix.kind === 'wireless_off') {
+        const e = helmError(fix.kind === 'needs_pairing' ? `${fix.name || ip} needs to be paired once with a code` : `Turn on Wireless debugging on ${fix.name || 'the TV'}`);
+        e.fix = fix;
+        throw e;
+      }
+    }
     throw helmError(connectProblem(ip, connText));
   }
   let last = '';
@@ -1409,6 +1842,24 @@ const ONBOARDING_STEPS = {
     'Go back — you will now see <b>Developer Options</b>',
     'Turn on <b>ADB Debugging</b> and <b>Apps from Unknown Sources</b>',
   ],
+  samsung: [
+    'Press <b>Home</b> and open <b>Apps</b>',
+    'Press <b>1 2 3 4 5</b> on the remote (newer remotes: press <b>123</b> for the number pad)',
+    'Turn <b>Developer mode</b> on and set <b>Host PC IP</b> to this computer: <span class="code-line" data-computer-ip>this computer\'s IP</span>',
+    'Choose <b>OK</b>, then restart the TV: hold the power button until it turns off and back on',
+  ],
+  lg: [
+    'On the TV, open the <b>LG Content Store</b> and install the free <b>Developer Mode</b> app',
+    'Open Developer Mode and sign in with a free <b>LG developer account</b> (make one at webostv.developer.lge.com)',
+    'Turn on <b>Dev Mode Status</b>. The TV restarts.',
+    'Open Developer Mode again and turn on <b>Key Server</b>. Helm asks for the <b>passphrase</b> shown next to it.',
+  ],
+  roku: [
+    'With the Roku remote press <b>Home</b> 3 times, <b>Up</b> 2 times, then <b>Right, Left, Right, Left, Right</b>',
+    'On the Developer Settings screen, choose <b>Enable installer and restart</b> and agree to the license',
+    'Choose a <b>web server password</b>. Helm asks for it once.',
+    'The Roku restarts. Then sideload channels from <b>Apps</b> in Helm.',
+  ],
   googletv: [
     'Go to <b>Settings → System → About</b>',
     'Click "Build" or "Android TV OS Build" <b>7 times</b> until it says "You are now a developer!"',
@@ -1452,7 +1903,16 @@ function sheet(html) {
   el.scrollTop = 0;
 }
 
+let computerIp = '';
+function loadComputerIp() {
+  if (computerIp) return Promise.resolve(computerIp);
+  return fetch(`${API}/samsung/hello`).then(r => r.json()).then(d => { computerIp = d.computer_ip || ''; return computerIp; }).catch(() => '');
+}
+
 function renderOnboardingSteps() {
+  if (onboardingDeviceType === 'samsung') loadComputerIp().then(ip => {
+    if (ip) document.querySelectorAll('#onboarding-content [data-computer-ip]').forEach(el => { el.textContent = ip; });
+  });
   const steps = ONBOARDING_STEPS[onboardingDeviceType];
   const typeCard = (type, ic, title, sub) =>
     `<button class="type-card${onboardingDeviceType === type ? ' on' : ''}" onclick="setOnboardingType('${type}')">${icon(ic)}<b>${title}</b><small>${sub}</small></button>`;
@@ -1462,12 +1922,19 @@ function renderOnboardingSteps() {
     <div class="type-pick">
       ${typeCard('googletv', 'tv', 'Google TV', 'TCL, Sony, onn., Chromecast')}
       ${typeCard('firetv', 'flame', 'Fire TV', 'Fire TV Stick, Cube')}
+      ${typeCard('samsung', 'tv', 'Samsung', 'Tizen smart TVs')}
+      ${typeCard('lg', 'tv', 'LG', 'webOS smart TVs')}
+      ${typeCard('roku', 'tv', 'Roku', 'Roku TVs and players')}
     </div>
     <div class="steps-box">
       <div class="eyebrow">With your TV remote</div>
       ${steps.map((s, i) => `<div class="ostep"><span class="ostep-num">${i + 1}</span><span>${s}</span></div>`).join('')}
     </div>
-    <div class="info-box">${icon('info')}<span>Guides for sideloading often only mention "Unknown sources". Helm also needs ADB / USB debugging: that's how it controls the TV.</span></div>
+    <div class="info-box">${icon('info')}<span>${onboardingDeviceType === 'samsung'
+      ? "Helm's Samsung remote works without any of this. Developer mode is only needed to install apps."
+      : onboardingDeviceType === 'lg' || onboardingDeviceType === 'roku'
+      ? `Helm's ${onboardingDeviceType === 'lg' ? 'LG' : 'Roku'} remote works without any of this. Developer Mode is only needed to install apps.`
+      : 'Guides for sideloading often only mention "Unknown sources". Helm also needs ADB / USB debugging: that\'s how it controls the TV.'}</span></div>
     <button class="btn btn-block" onclick="startNetworkScan()" style="margin-top:18px">${icon('scan-search')}Find my TV</button>`);
 }
 
@@ -1478,13 +1945,35 @@ async function startNetworkScan() {
       <h2 style="margin:0">Looking for TVs…</h2>
       <p class="lead" style="margin-bottom:0">Checking your Wi‑Fi network. This can take up to 30 seconds.</p>
     </div>`);
-  try {
-    const res = await fetch(`${API}/scan-network`);
-    const data = await res.json();
-    renderScanResults(data.devices || []);
-  } catch(e) {
-    renderScanResults([]);
+  // Android TVs (adb) and Samsung TVs (their own API) are found side by side.
+  const list = kind => fetch(`${API}/${kind}/scan`).then(r => r.ok ? r.json() : {}).then(d => d.tvs || []).catch(() => []);
+  const [android, samsungTvs, lgTvs, rokus, named] = await Promise.all([
+    fetch(`${API}/scan-network`).then(r => r.json()).then(d => d.devices || []).catch(() => []),
+    list('samsung'), list('lg'), list('roku'),
+    fetch(`${API}/connect/discover`).then(r => r.ok ? r.json() : {}).then(d => d.tvs || []).catch(() => []),
+  ]);
+  // Google TVs announce their names; use them, and list ones that still need pairing.
+  for (const d of android) {
+    const n = named.find(t => t.ip === d.ip && t.name);
+    if (n) d.model = `${n.name} · ${d.model}`;
   }
+  const seen = new Set(android.map(d => d.ip));
+  const others = [];
+  for (const [tvs, label] of [[samsungTvs, 'Samsung'], [lgTvs, 'LG'], [rokus, 'Roku']]) {
+    for (const t of tvs) {
+      if (seen.has(t.ip)) continue;
+      seen.add(t.ip);
+      others.push({ ip: t.ip, model: label + ' · ' + (t.name || t.model) });
+    }
+  }
+  for (const t of named) {
+    if (seen.has(t.ip)) continue;
+    seen.add(t.ip);
+    const ready = t.adb5555;
+    others.push({ ip: t.ip, model: `${t.name || t.model || 'Android TV'}${t.model && t.name ? ' · ' + t.model : ''}`,
+                  status: ready ? '' : (t.connect ? 'Pair once with a code' : 'Needs Wireless debugging'), setup: !ready, name: t.name });
+  }
+  renderScanResults(android.concat(others));
 }
 
 let scanResults = [];
@@ -1494,66 +1983,174 @@ function renderScanResults(devices) {
     <h2>${devices.length ? 'Found ' + devices.length + ' TV' + (devices.length > 1 ? 's' : '') : 'No TVs found'}</h2>
     <p class="lead">${devices.length ? 'Choose one to connect.' : 'Make sure developer options and debugging are on, and that the TV is on the same Wi‑Fi.'}</p>
     ${devices.map((d, i) => `
-      <button class="saved-device" onclick="connectFromScan(scanResults[${i}].ip)"><span class="row-in">
+      <button class="saved-device" onclick="${d.setup ? `scanSetup(${i})` : `connectFromScan(scanResults[${i}].ip)`}"><span class="row-in">
         <span class="icon-tile">${icon('tv')}</span>
-        <span class="row-info"><span class="row-title" style="display:block">${esc(d.model)}</span><span class="row-sub" style="display:block">${esc(d.ip)}</span></span>
+        <span class="row-info"><span class="row-title" style="display:block">${esc(d.model)}</span><span class="row-sub" style="display:block">${esc(d.ip)}${d.status ? ' · ' + esc(d.status) : ''}</span></span>
         ${icon('chevron-right', 'chev')}
       </span></button>`).join('')}
     <div class="btn-row" style="margin-top:10px">
       <button class="btn btn-outline" onclick="startNetworkScan()">${icon('refresh-cw')}Scan again</button>
       <button class="btn btn-ghost" onclick="openPairingFlow()">${icon('link')}Pair with a code</button>
     </div>
-    <p class="hint">onn. and newer Google TVs often don't show up here until they're paired.</p>`);
+    <p class="hint">Google TVs, onn. and Chromecasts show up by name. Samsung, LG and Roku TVs show up whenever they're on.</p>`);
 }
 
-function openPairingFlow() {
+function openPairingFlow(presetIp, presetName) {
+  pairTarget = presetIp ? { ip: presetIp, name: presetName || '' } : null;
   sheet(`
     <h2>Pair with a code</h2>
-    <p class="lead">For onn. and newer Google TVs that use wireless debugging.</p>
+    <p class="lead">For Google TV, onn. and other Android 11+ TVs. You only type the 6-digit code: Helm finds the TV by itself.</p>
     <div class="steps-box">
       <div class="eyebrow">On your TV</div>
-      <div class="ostep"><span class="ostep-num">1</span><span>Settings → Network &amp; Internet (or System → Developer options)</span></div>
-      <div class="ostep"><span class="ostep-num">2</span><span>Turn on <b>Wireless debugging</b></span></div>
-      <div class="ostep"><span class="ostep-num">3</span><span>Choose <b>Pair device with pairing code</b>. The TV shows a 6-digit code and an address like <span class="code-line">192.168.1.45:37829</span></span></div>
+      <div class="ostep"><span class="ostep-num">1</span><span>Settings → System → <b>Developer options</b> (Help shows how to turn them on)</span></div>
+      <div class="ostep"><span class="ostep-num">2</span><span>Turn on <b>Wireless debugging</b>, then open it</span></div>
+      <div class="ostep"><span class="ostep-num">3</span><span>Choose <b>Pair device with pairing code</b> and leave that screen open</span></div>
     </div>
-    <label class="field" for="pair-address">IP address and port shown on the TV</label>
-    <input class="input" id="pair-address" type="text" placeholder="192.168.1.45:37829" autocomplete="off" autocapitalize="off" spellcheck="false">
-    <label class="field" for="pair-code">6-digit pairing code</label>
-    <input class="input" id="pair-code" type="text" placeholder="123456" maxlength="6" autocomplete="off" style="letter-spacing:0.2em" onkeydown="if(event.keyCode===13)submitPairing()">
-    <button class="btn btn-block" onclick="submitPairing()" style="margin-top:18px">Pair and connect</button>
+    <div class="pair-find" id="pair-find">${icon('loader-circle', 'spin')}<span>Looking for a TV showing a code…</span></div>
+    <label class="field" for="pair-code">6-digit code from the TV</label>
+    <input class="input pair-code" id="pair-code" type="text" inputmode="numeric" placeholder="123456" maxlength="6" autocomplete="off" onkeydown="if(event.keyCode===13)submitPairing()">
+    <details class="pair-manual"><summary>Type the TV's address yourself</summary>
+      <input class="input" id="pair-address" type="text" placeholder="192.168.1.45:37829" autocomplete="off" autocapitalize="off" spellcheck="false" style="margin-top:8px">
+    </details>
+    <button class="btn btn-block" id="pair-btn" onclick="submitPairing()" style="margin-top:18px">Pair and connect</button>
     <div class="status-line" id="pair-status"></div>`);
+  watchPairing(++pairWatchSeq);
+  setTimeout(() => { const c = document.getElementById('pair-code'); if (c) c.focus(); }, 50);
+}
+
+let pairWatchSeq = 0, pairTarget = null, pairChoices = [];
+async function watchPairing(seq) {
+  while (seq === pairWatchSeq && document.getElementById('pair-find')) {
+    let tvs = [];
+    try {
+      const q = pairTarget ? '?ip=' + encodeURIComponent(pairTarget.ip) : '';
+      tvs = ((await (await fetch(`${API}/connect/pairing${q}`)).json()).tvs) || [];
+    } catch (e) { tvs = []; }
+    const box = document.getElementById('pair-find');
+    if (seq !== pairWatchSeq || !box) return;
+    pairChoices = tvs;
+    if (!tvs.length) {
+      box.className = 'pair-find';
+      box.innerHTML = `${icon('loader-circle', 'spin')}<span>Looking for ${pairTarget && pairTarget.name ? esc(pairTarget.name) : 'a TV'} showing a code…</span>`;
+    } else if (tvs.length === 1) {
+      box.className = 'pair-find ok';
+      box.innerHTML = `${icon('circle-check')}<span><b>${esc(tvs[0].name || tvs[0].ip)}</b> is showing a code. Type it below.</span>`;
+    } else {
+      const cur = (pairTarget && pairTarget.ip) || '';
+      box.className = 'pair-find ok';
+      box.innerHTML = `${icon('circle-check')}<span>${tvs.length} TVs are showing a code. Which one?</span>
+        <div class="pair-pick">${tvs.map((t, i) => `<button class="filter-chip${t.ip === cur ? ' active' : ''}" onclick="pairTarget={ip:pairChoices[${i}].ip,name:pairChoices[${i}].name||''};watchPairing(++pairWatchSeq)">${esc(t.name || t.ip)}</button>`).join('')}</div>`;
+      return void setTimeout(() => { if (seq === pairWatchSeq) watchPairing(seq); }, 2500);
+    }
+    await new Promise(r => setTimeout(r, 2000));
+  }
 }
 
 function pairStatus(text, kind) {
   const s = document.getElementById('pair-status');
+  if (!s) return;
   s.className = 'status-line' + (kind ? ' ' + kind : '');
   s.textContent = text;
 }
 
 async function submitPairing() {
-  const pairAddress = document.getElementById('pair-address').value.trim();
-  const code = document.getElementById('pair-code').value.trim();
-
-  if (!pairAddress || !pairAddress.includes(':')) { pairStatus('Enter the full IP:port shown on your TV', 'bad'); return; }
-  if (!code || code.length < 6) { pairStatus('Enter the 6-digit code shown on your TV', 'bad'); return; }
-
-  pairStatus('Pairing… this takes up to 15 seconds');
+  const code = document.getElementById('pair-code').value.replace(/\D/g, '');
+  const address = (document.getElementById('pair-address').value || '').trim();
+  if (code.length !== 6) { pairStatus('Type the 6-digit code shown on your TV', 'bad'); return; }
+  const btn = document.getElementById('pair-btn');
+  btn.disabled = true;
+  pairStatus('Pairing… this takes up to 20 seconds');
+  const body = { code };
+  if (address) body.address = address;
+  else if (pairTarget) body.ip = pairTarget.ip;
+  else if (pairChoices.length === 1) body.ip = pairChoices[0].ip;
+  let data;
   try {
-    const res = await fetch(`${API}/pair`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ pair_address: pairAddress, code })
-    });
-    const data = await res.json();
-    if (data.success) {
-      pairStatus(`Paired with ${data.model} (${data.ip})`, 'ok');
-      setTimeout(() => { connectFromScan(data.ip); }, 1200);
-    } else {
-      pairStatus(data.error || 'Pairing failed. Double-check the code and port', 'bad');
-    }
-  } catch(e) {
-    pairStatus('Could not reach Helm', 'bad');
+    data = await (await fetch(`${API}/connect/pair`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })).json();
+  } catch (e) { data = { error: "Couldn't reach Helm" }; }
+  if (btn) btn.disabled = false;
+  if (data.success) {
+    pairWatchSeq++;
+    pairStatus(`Paired with ${data.name || data.model}. Connecting…`, 'ok');
+    setTimeout(() => connectFromScan(data.ip), 600);
+  } else {
+    if (data.kind === 'several') pairStatus('Choose which TV above, then press Pair again', 'bad');
+    else pairStatus(data.error || 'Pairing failed. Check the code', 'bad');
   }
+}
+
+// A TV refused port 5555 (usually because it restarted). If it's paired for
+// wireless debugging, the server reopens 5555 without a code.
+async function tryFix(ip) {
+  try {
+    return await (await fetch(`${API}/connect/fix`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ip }) })).json();
+  } catch (e) { return { success: false }; }
+}
+
+// After a connect fails: explain what the TV needs, in a sheet, when there's a fix.
+function connectHelpSheet(ip, fix) {
+  openOverlay();
+  if (fix.kind === 'needs_pairing') { openPairingFlow(ip, fix.name); return; }
+  sheet(`<h2>${esc(fix.name || ip)} needs one more step</h2>
+    <p class="lead">It's on the network, but Wireless debugging is off, so Helm can't control it yet.</p>
+    <div class="steps-box"><div class="eyebrow">On your TV</div>
+      <div class="ostep"><span class="ostep-num">1</span><span>Settings → System → <b>Developer options</b>. No Developer options? Settings → System → About, select <b>Android TV OS build</b> 7 times.</span></div>
+      <div class="ostep"><span class="ostep-num">2</span><span>Turn on <b>Wireless debugging</b>, open it and choose <b>Pair device with pairing code</b></span></div></div>
+    <div class="btn-row" style="margin-top:12px">
+      <button class="btn" onclick="openPairingFlow('${esc(ip)}', '${esc((fix.name || '').replace(/'/g, ''))}')">I see the code</button>
+      ${tvRemoteAvailable ? `<button class="btn btn-outline" onclick="closeOnboarding(); startCodePairing('${esc(ip)}')">Remote only for now</button>` : ''}
+    </div>`);
+}
+
+// Find a saved TV whose address changed, by serial number, name or MAC.
+async function locateMoved(d) {
+  if (!d || !(d.serial || d.name || d.mac)) return null;
+  try {
+    const r = await (await fetch(`${API}/connect/locate`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ip: d.ip, serial: d.serial || '', name: (d.name || '').split(' · ').pop(), mac: d.mac || '' }) })).json();
+    return r.success ? r.ip : null;
+  } catch (e) { return null; }
+}
+
+// "Stay connected after restarts": Android 11+ TVs paired for wireless debugging.
+async function renderStay() {
+  const box = document.getElementById('stay-box');
+  if (!box) return;
+  if (!currentIp || isNoAdb()) { box.innerHTML = ''; return; }
+  const ip = currentIp;
+  let st;
+  try { st = await (await fetch(`${API}/connect/status?ip=${encodeURIComponent(ip)}`)).json(); } catch (e) { return; }
+  if (ip !== currentIp || !st.success) return;
+  if (st.serial) {
+    const d = savedDevices.find(x => x.ip === ip);
+    if (d && d.serial !== st.serial) { d.serial = st.serial; localStorage.setItem('savedDevices', JSON.stringify(savedDevices)); }
+  }
+  if (!st.sdk || st.sdk < 30 || st.paired) { box.innerHTML = ''; return; }
+  box.innerHTML = `<div class="card"><div class="s-status-row" style="border:0;padding:0">
+    <span class="s-dot warn"></span><div class="grow"><div class="tune-title">Stay connected after the TV restarts</div>
+    <div class="tune-sub">Right now Helm loses this TV when it restarts. Pair it once with a code and Helm reconnects on its own.</div></div>
+    <button class="btn btn-sm" onclick="keepConnected(this)">Set up</button></div></div>`;
+}
+
+async function keepConnected(btn) {
+  if (btn) { btn.disabled = true; btn.innerHTML = icon('loader-circle', 'spin'); }
+  let r;
+  try { r = await (await fetch(`${API}/connect/keep`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ip: currentIp }) })).json(); }
+  catch (e) { r = { success: false, error: "Couldn't reach Helm" }; }
+  if (btn) { btn.disabled = false; btn.textContent = 'Set up'; }
+  if (r.state === 'paired') { toast('Already set: Helm reconnects after restarts', 'success'); renderStay(); return; }
+  if (!r.success) { toast(r.error || "Couldn't set that up", 'error'); return; }
+  openOverlay();
+  openPairingFlow(currentIp, currentName);
+  pairStatus('Developer options are open on your TV: choose Wireless debugging → Pair device with pairing code.', 'ok');
+}
+
+
+async function scanSetup(i) {
+  const d = scanResults[i];
+  const fix = await tryFix(d.ip);
+  if (fix.success) { connectFromScan(d.ip); return; }
+  connectHelpSheet(d.ip, Object.assign({ name: d.name }, fix));
 }
 
 function connectFromScan(ip) {
@@ -1597,6 +2194,7 @@ let connectSeq = 0;
 // After a connection, refresh what depends on the TV's app list.
 function afterConnect() {
   renderTuneups();
+  renderStay();
   // One request at a time: the app list first, then the sleep timer.
   loadInstalledPackages().then(() => {
     if (document.getElementById('page-store').classList.contains('active')) renderStore();
@@ -1614,9 +2212,22 @@ async function connect() {
   btn.disabled = true;
   setStatus('busy', 'Connecting…');
   const seq = ++connectSeq;
+  // Samsung, LG and Roku TVs answer on their own APIs; they don't use adb at all.
+  const kind = await identifyTv(ip);
+  const other = kind === 'samsung' ? await samsungProbe(ip) : (kind === 'lg' || kind === 'roku') ? await tvProbe(kind, ip) : null;
+  if (other) {
+    if (seq === connectSeq) {
+      if (kind === 'samsung') await connectSamsung(ip, other, false);
+      else await connectOther(kind, ip, other, false);
+    }
+    btn.textContent = 'Connect';
+    btn.disabled = false;
+    return;
+  }
   try {
     await openConnection(ip);
     if (seq === connectSeq) {
+      samsungLeave(); otherLeave();
       currentIp = ip;
       const { type, friendlyName } = await describeDevice();
       currentDeviceType = type;
@@ -1629,7 +2240,8 @@ async function connect() {
   } catch(e) {
     if (seq === connectSeq) {
       if (currentIp) setStatus('on', currentName); else setStatus('off', 'Not connected');
-      toast(e && e.helm ? e.message : 'Connection failed — check IP and WiFi', 'error');
+      if (e && e.fix) connectHelpSheet(ip, e.fix);
+      else toast(e && e.helm ? e.message : 'Connection failed — check IP and WiFi', 'error');
     }
   }
   btn.textContent = 'Connect';
@@ -1650,6 +2262,9 @@ function showConnected(name, ip) {
 }
 
 function disconnect() {
+  samsungLeave();
+  otherLeave();
+  const sb = document.getElementById('stay-box'); if (sb) sb.innerHTML = '';
   currentIp = '';
   currentName = '';
   currentDeviceType = 'unknown';
@@ -1695,15 +2310,44 @@ function quickConnectAt(i) {
 async function quickConnect(ip, name, type, quiet) {
   const seq = ++connectSeq;
   setStatus('busy', quiet ? 'Reconnecting…' : 'Connecting…');
+  if (type === 'lg' || type === 'roku') {
+    const info = await tvProbe(type, ip);
+    if (seq !== connectSeq) return;
+    if (info) { samsungLeave(); await connectOther(type, ip, info, quiet); return; }
+    if (currentIp) setStatus('on', currentName); else setStatus('off', 'Not connected');
+    if (!quiet) toast(`Couldn't reach ${name}. Is it on and on the same Wi‑Fi?`, 'error');
+    return;
+  }
+  if (type === 'samsung') {
+    const sam = await samsungProbe(ip);
+    if (seq !== connectSeq) return;
+    if (sam) { otherLeave(); await connectSamsung(ip, sam, quiet); return; }
+    if (currentIp) setStatus('on', currentName); else setStatus('off', 'Not connected');
+    if (!quiet) toast(`Couldn't reach ${name}. Is it on and on the same Wi‑Fi?`, 'error');
+    return;
+  }
   try {
     await openConnection(ip);
   } catch (e) {
     if (seq !== connectSeq) return;
+    // The TV may just have a new address (routers hand them out again).
+    const saved = savedDevices.find(x => x.ip === ip);
+    const moved = !e.fix && await locateMoved(saved);
+    if (moved && seq === connectSeq) {
+      saved.ip = moved;
+      localStorage.setItem('savedDevices', JSON.stringify(savedDevices));
+      if (!quiet) toast(`${name} has a new address (${moved}). Reconnecting…`, 'info');
+      return quickConnect(moved, name, type, quiet);
+    }
     if (currentIp) setStatus('on', currentName); else setStatus('off', 'Not connected');
-    if (!quiet) toast(e && e.helm ? e.message : 'Connection failed', 'error');
+    if (!quiet) {
+      if (e && e.fix) connectHelpSheet(ip, e.fix);
+      else toast(e && e.helm ? e.message : 'Connection failed', 'error');
+    }
     return;
   }
   if (seq !== connectSeq) return;
+  samsungLeave(); otherLeave();
   currentIp = ip;
   currentDeviceType = type;
   localStorage.setItem('lastIp', ip);
@@ -1739,7 +2383,7 @@ function renderStoreList(apps) {
   document.getElementById('store-list').innerHTML = apps.map(app => {
     const installed = isInstalled(app.pkg);
     const key = app.name.replace(/\s/g,'_');
-    const action = installed ? '' : (app.playstore ? `openPlayStore('${app.pkg}','${app.name}')` : `installApp('${app.name}','${encodeURIComponent(app.url)}','${app.pkg}'${app.url_v7a ? `,'${encodeURIComponent(app.url_v7a)}'` : ''})`);
+    const action = installed ? '' : (app.playstore ? `openPlayStore('${app.pkg}','${app.name}')` : currentIp && updateSources.has(app.pkg) ? `installLatest('${app.name}','${app.pkg}')` : `installApp('${app.name}','${encodeURIComponent(app.url)}','${app.pkg}'${app.url_v7a ? `,'${encodeURIComponent(app.url_v7a)}'` : ''})`);
     const label = installed ? icon('check') + 'Installed' : (app.playstore ? 'Play Store' : (currentIp ? 'Install' : 'Get'));
     const after = installed && app.after
       ? `<button class="btn btn-sm btn-outline btn-after" onclick="runAfter('${app.pkg}')">${app.after.label}</button>` : '';
@@ -1949,7 +2593,7 @@ const TUNEUPS = [
 function renderTuneups() {
   const box = document.getElementById('tuneups');
   if (!box) return;
-  if (!currentIp) { box.innerHTML = ''; return; }
+  if (!currentIp || isNoAdb()) { box.innerHTML = ''; return; }
   box.innerHTML = `
     <div class="card tune-card">
       <div class="card-title-row">${icon('wrench')}Tune-ups</div>
@@ -2039,7 +2683,7 @@ function renderSleep() {
 }
 // Read the TV's timer: TCL's own if it's set, otherwise Helm's.
 async function sleepRefresh() {
-  if (!currentIp) { setSleepEnd(0); return; }
+  if (!currentIp || isNoAdb()) { setSleepEnd(0); return; }
   try {
     const out = await adb(SLEEP_STATUS);
     const t = out.match(/HELM_TCL (-?\d+) (-?\d+) nowELAPSED=(\d+)/);
@@ -2282,6 +2926,9 @@ const FRIENDLY_NAMES = {
   'com.plexapp.android': 'Plex',
   'com.mxtech.videoplayer.ad': 'MX Player',
   'com.stremio.one': 'Stremio',
+  'stream.backwhen': 'BackWhenTV',
+  'app.couchtv.launcher': 'Couch TV Home',
+  'dev.couchtv.ontv': 'Couch TV On-TV',
   'com.esaba.downloader': 'Downloader',
   'com.limelight': 'Moonlight',
   'com.neilturner.aerialviews': 'Aerial Views',
@@ -2339,10 +2986,12 @@ async function loadApps() {
       return `<div class="installed-row list-row">
         ${tile(name, color, true)}
         <div class="row-info"><div class="pkg-name">${esc(name)}</div><div class="pkg-id">${esc(pkg)}</div></div>
-        ${setupFor(pkg)}<button class="btn btn-sm btn-ghost" data-pkg="${esc(pkg)}" onclick="uninstallApp(this.getAttribute('data-pkg'))">Remove</button>
+        <span data-upd="${esc(pkg)}"></span>${setupFor(pkg)}<button class="btn btn-sm btn-ghost" data-pkg="${esc(pkg)}" onclick="uninstallApp(this.getAttribute('data-pkg'))">Remove</button>
       </div>`;
     }).join('') + (more > 0 ? `<button class="btn btn-sm btn-outline show-all" onclick="appsShowAll=true;loadApps()">Show all ${pkgs.length}</button>` : '')
       : emptyState('layout-grid', 'No added apps yet. Add some below.');
+    if (appUpdates) decorateAppRows();
+    loadUpdates();
   } catch (e) {
     list.innerHTML = emptyState('circle-alert', "Couldn't load apps from the TV");
   }
@@ -2384,9 +3033,13 @@ function renderGuides() {
       </div>
     </div>`;
   let lastSection = null;
-  const sectionLabels = { stremio: 'Movies and TV — Stremio', kodi: 'Best for live sports — Kodi' };
+  const sectionLabels = { stremio: 'Movies and TV — Stremio', kodi: 'Best for live sports — Kodi', samsung: 'Samsung TVs', lg: 'LG TVs', roku: 'Rokus' };
 
-  GUIDES.forEach(g => {
+  // The connected TV's own guides first; other TV makers' guides last.
+  const here = isSamsung() ? 'samsung' : isLg() ? 'lg' : isRoku() ? 'roku' : null;
+  const rank = g => g.section && g.section === here ? -1 : ['samsung', 'lg', 'roku'].includes(g.section) ? 1 : 0;
+  const ordered = GUIDES.slice().sort((x, y) => rank(x) - rank(y));
+  ordered.forEach(g => {
     if (g.section && g.section !== lastSection) {
       html += `<div class="section-label">${sectionLabels[g.section] || g.section}</div>`;
       lastSection = g.section;
@@ -2466,6 +3119,9 @@ function irSetFor(brandId, setId) {
 }
 // Which way a key goes right now: 'ir', 'wifi' or 'none'.
 function routeFor(key) {
+  if (isSamsung()) return SAMSUNG_KEYS.has(key) ? 'samsung' : 'none';
+  if (isLg()) return LG_KEYS.has(key) ? 'lg' : 'none';
+  if (isRoku()) return ROKU_KEYS.has(key) ? 'roku' : 'none';
   const wifiKey = !!currentIp && !!REMOTE_KEYS[key];
   const irKey = irReady() && !!HelmIR.resolve(irPrefs.brand, irPrefs.set, key);
   // Power over IR whenever possible: it's the only way to turn a TV back on.
@@ -2516,6 +3172,8 @@ function flash(el) {
 
 async function press(key, el) {
   flash(el);
+  if (isSamsung()) return samsungPress(key);
+  if (isLg() || isRoku()) return otherPress(key);
   const route = routeFor(key);
   // Power while the TV isn't connected: try turning it on over Wi-Fi.
   if (key === 'power' && route === 'none') {
@@ -2655,6 +3313,7 @@ async function typeViaTvRemote(text) {
 }
 
 async function refreshNowPlaying() {
+  if (isNoAdb()) { const n = document.getElementById('now-playing'); if (n) n.textContent = ''; return; }
   const ip = tvRemoteFor();
   const el = document.getElementById('now-playing');
   if (!el) return;
@@ -2702,7 +3361,7 @@ async function devModeAutopilot() {
   document.getElementById('toast').className = 'toast';
   showNotice('Almost done: one switch on the TV', [
     'Developer options should be open on your TV now. With the TV remote, scroll down to USB debugging and turn it on, then choose OK.',
-    "Newer Google TVs also need Wireless debugging: turn it on too, then use Helm's Pair with a code (My TV page) with the code and port it shows.",
+    "Newer Google TVs also need Wireless debugging: turn it on, choose Pair device with pairing code, and type just the 6-digit code into Helm's Pair with a code (My TV page). Helm finds the rest.",
     "If the TV shows something else, a menu on your model is in a different place: go to Settings → System → About, select the build number 7 times, then Developer options.",
   ]);
 }
@@ -2786,6 +3445,8 @@ async function sendText() {
   const box = document.getElementById('tv-text');
   const text = box.value.replace(/[\r\n\t]+/g, ' ');
   if (!text) return;
+  if (isSamsung()) { if (await samsungText(text)) box.value = ''; return; }
+  if (isLg() || isRoku()) { if (await otherText(text)) box.value = ''; return; }
   if (await typeViaTvRemote(text)) { box.value = ''; return; }
   if (!currentIp) { toast(tvRemoteIp ? "Typing needs developer options for now. Use the arrows and OK, or connect with developer options on." : 'Typing needs a Wi‑Fi connection to the TV. Connect first.', 'error'); return; }
   // The TV's `input` command can only type what's on a plain keyboard; one
@@ -2847,6 +3508,8 @@ function renderRemote() {
   }
   document.getElementById('shortcut-card').style.display = DESKTOP_KEYS ? '' : 'none';
   renderIrCard();
+  if (isSamsung()) samsungRemoteUi();
+  if (isLg() || isRoku()) otherRemoteUi();
 }
 
 // IR setup: pick a brand, then try each of its power codes until the TV reacts.
@@ -2972,6 +3635,1317 @@ document.addEventListener('keydown', e => {
   e.preventDefault();
   press(key, document.querySelector(`#remote [data-key="${key}"]`));
 });
+
+
+// ---- Samsung TVs ----
+// Samsung TVs run Tizen, not Android, so they get their own Helm: the Samsung
+// remote (no developer mode needed, the TV asks "Allow?" once) and installing
+// apps in developer mode, signed with the person's own free Samsung
+// certificate. The Mac/Windows server does the work (samsung.py).
+const SAMSUNG_KEYS = new Set(['power', 'input', 'mute', 'up', 'down', 'left', 'right', 'ok', 'back', 'home', 'menu',
+  'vol_up', 'vol_down', 'ch_up', 'ch_down', 'play_pause', 'rewind', 'ffwd', 'del', 'enter']);
+let samsung = { info: null, pairing: false, catalog: null, tvApps: null, loading: false };
+
+function isSamsung() { return currentDeviceType === 'samsung' && !!currentIp; }
+
+async function samsungApi(path, body) {
+  const opts = body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
+  const r = await fetch(API + path, opts);
+  let d = {};
+  try { d = await r.json(); } catch (e) { d = { success: false, error: "Helm's server didn't answer." }; }
+  return d;
+}
+
+async function samsungProbe(ip) {
+  try {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 4500);
+    const r = await fetch(`${API}/samsung/info?ip=${encodeURIComponent(ip)}&timeout=2`, { signal: ctl.signal });
+    clearTimeout(t);
+    if (!r.ok) return null;
+    const d = await r.json();
+    return d.samsung ? d : null;
+  } catch (e) { return null; }
+}
+
+async function connectSamsung(ip, info, quiet) {
+  otherLeave();
+  currentIp = ip;
+  currentDeviceType = 'samsung';
+  samsung = { info, pairing: false, catalog: null, tvApps: null, loading: false };
+  document.body.classList.add('is-samsung');
+  installedPackages = [];
+  const name = info.name || 'Samsung TV';
+  rememberDevice(ip, name, 'samsung');
+  const d = savedDevices.find(x => x.ip === ip);
+  if (d && info.mac && d.mac !== info.mac) { d.mac = info.mac; localStorage.setItem('savedDevices', JSON.stringify(savedDevices)); }
+  applyTheme('samsung');
+  showConnected(name, ip);
+  renderTuneups();
+  renderSamsungStatus();
+  if (document.getElementById('page-store').classList.contains('active')) showPage('store');
+  if (!quiet) toast(`Connected to ${name}`, 'success');
+  // Open the remote right away: silent when the TV knows Helm, and if the TV
+  // has forgotten it (reset, or removed from its device list) it asks again now
+  // rather than on the first button press.
+  if (!info.paired && quiet) renderRemote();
+  else samsungPair(true);
+}
+
+function samsungLeave() {
+  document.body.classList.remove('is-samsung');
+  samsung = { info: null, pairing: false, catalog: null, tvApps: null, loading: false };
+  if (document.getElementById('page-samsung-apps').classList.contains('active')) {
+    currentIp = '';
+    showPage('store');
+  }
+}
+
+async function samsungRefreshInfo() {
+  if (!isSamsung()) return null;
+  const info = await samsungProbe(currentIp);
+  if (info) samsung.info = info;
+  renderSamsungStatus();
+  return info;
+}
+
+function fillComputerIp(root) {
+  const ip = (samsung.info && samsung.info.computer_ip) || computerIp || "this computer's IP";
+  (root || document).querySelectorAll('[data-computer-ip]').forEach(el => { el.textContent = ip; });
+}
+
+function renderSamsungStatus() {
+  const box = document.getElementById('samsung-status');
+  if (!box) return;
+  if (!isSamsung() || !samsung.info) { box.innerHTML = ''; return; }
+  const i = samsung.info;
+  const remote = i.paired
+    ? `<span class="s-dot ok"></span><div class="grow"><div class="tune-title">Remote</div><div class="tune-sub">Paired. Use the Remote tab.</div></div>
+       <button class="btn btn-sm btn-outline" onclick="showPage('remote')">Open</button>`
+    : samsung.pairing
+      ? `<span class="s-dot warn"></span><div class="grow"><div class="tune-title">Remote</div><div class="tune-sub">On your TV, choose <b>Allow</b>…</div></div>${icon('loader-circle', 'spin')}`
+      : `<span class="s-dot"></span><div class="grow"><div class="tune-title">Remote</div><div class="tune-sub">Pair once. The TV asks you to allow Helm.</div></div>
+         <button class="btn btn-sm" onclick="samsungPair()">Pair</button>`;
+  const ready = i.install && i.install.ready;
+  const installs = ready
+    ? `<span class="s-dot ok"></span><div class="grow"><div class="tune-title">Installing apps</div><div class="tune-sub">Developer mode is on for this computer.</div></div>
+       <button class="btn btn-sm btn-outline" onclick="showPage('store')">Apps</button>`
+    : `<span class="s-dot warn"></span><div class="grow"><div class="tune-title">Installing apps</div><div class="tune-sub">${esc(i.install ? i.install.message : '')}</div></div>
+       <button class="btn btn-sm btn-outline" onclick="samsungDevModeSheet()">Show me how</button>`;
+  const c = i.certificate || {};
+  const n = c.tvs ? new Set([].concat(c.tvs.public || [], c.tvs.partner || [])).size : 0;
+  const cert = c.has_author
+    ? `<span class="s-dot ok"></span><div class="grow"><div class="tune-title">Samsung certificate</div><div class="tune-sub">${c.email ? esc(c.email) + ' · ' : ''}covers ${n} TV${n === 1 ? '' : 's'}</div></div>`
+    : `<span class="s-dot"></span><div class="grow"><div class="tune-title">Samsung certificate</div><div class="tune-sub">Made the first time you install an app (free Samsung account).</div></div>`;
+  box.innerHTML = `<div class="card">
+    <div class="card-title-row">${icon('tv')}Samsung TV</div>
+    <div class="s-status-row">${remote}</div>
+    <div class="s-status-row">${installs}</div>
+    <div class="s-status-row">${cert}</div>
+  </div>`;
+}
+
+async function samsungPair(silent) {
+  if (!isSamsung() || samsung.pairing) return;
+  const ip = currentIp;
+  let r = await samsungApi('/samsung/remote/pair', { ip });
+  if (ip !== currentIp) return;
+  if (silent && r.state === 'paired') {
+    if (!samsung.info.paired) { samsung.info.paired = true; renderSamsungStatus(); }
+    renderRemote();
+    return;
+  }
+  if (r.state === 'waiting') {
+    samsung.pairing = true;
+    renderSamsungStatus(); renderRemote();
+    toast('On your TV, choose Allow to let Helm control it', 'info');
+  }
+  for (let n = 0; n < 40 && r.success && r.state === 'waiting' && ip === currentIp; n++) {
+    await new Promise(res => setTimeout(res, 1000));
+    r = await samsungApi('/samsung/remote/status?ip=' + encodeURIComponent(ip));
+  }
+  const wasAsking = samsung.pairing;
+  samsung.pairing = false;
+  if (ip !== currentIp) return;
+  if (r.state === 'paired') {
+    samsung.info.paired = true;
+    if (wasAsking || !silent) toast('Remote paired', 'success');
+  } else if (silent && r.state === 'error') {
+    samsung.info.paired = false;  // TV unreachable right now; the Pair button stays
+  } else {
+    samsung.info.paired = false;
+    toast(r.error || "Pairing didn't finish. Try again.", 'error');
+  }
+  renderSamsungStatus(); renderRemote();
+  if (document.getElementById('page-samsung-apps').classList.contains('active')) renderSamsungApps(true);
+}
+
+function samsungRemoteUi() {
+  const i = samsung.info || {};
+  document.getElementById('remote-sub').textContent = `Controlling ${i.name || currentName} · Samsung remote`;
+  const notice = document.getElementById('remote-notice');
+  if (samsung.pairing) {
+    notice.innerHTML = `<div class="notice">${icon('loader-circle', 'spin')}<span class="grow" style="margin-left:8px">On your TV, choose <b>Allow</b> to let Helm control it.</span></div>`;
+  } else if (!i.paired) {
+    notice.innerHTML = `<div class="notice">${icon('circle-alert')}<span class="grow" style="margin-left:8px">Pair Helm with your TV to use the remote. The TV asks once.</span><button class="btn btn-sm btn-outline" onclick="samsungPair()">Pair</button></div>`;
+  } else {
+    notice.innerHTML = '';
+  }
+}
+
+async function samsungPress(key) {
+  if (!SAMSUNG_KEYS.has(key)) { toast("Samsung TVs don't have that button.", 'error'); return; }
+  const ip = currentIp;
+  const r = await samsungApi('/samsung/remote/key', { ip, key });
+  if (r.success) return;
+  if (r.kind === 'not_paired') { samsungPair(); return; }
+  if (key === 'power') {
+    const mac = tvMac(ip) || (samsung.info && samsung.info.mac);
+    if (mac) {
+      const w = await samsungApi('/samsung/wake', { ip, mac });
+      if (w.success) { toast('Turning your TV on…', 'info'); return; }
+    }
+  }
+  toast(r.error || "Couldn't send that", 'error');
+}
+
+async function samsungText(text) {
+  const r = await samsungApi('/samsung/remote/text', { ip: currentIp, text });
+  if (r.success) { toast('Sent to your TV', 'success'); return true; }
+  if (r.kind === 'not_paired') samsungPair();
+  else toast(r.error || "Couldn't type that", 'error');
+  return false;
+}
+
+// ---- Samsung apps page ----
+async function renderSamsungApps(force) {
+  const sub = document.getElementById('sapps-sub');
+  const readyBox = document.getElementById('sapps-ready');
+  const tvBox = document.getElementById('sapps-tv');
+  const cat = document.getElementById('sapps-catalog');
+  const mods = document.getElementById('sapps-modules');
+  if (!isSamsung()) return;
+  if (force) await samsungRefreshInfo();
+  const i = samsung.info;
+  sub.textContent = `${i.name}${samsung.catalog && samsung.catalog.tizen ? ' · Tizen ' + samsung.catalog.tizen : ''}`;
+  readyBox.innerHTML = i.install.ready ? '' : `<div class="notice" style="align-items:flex-start">${icon('circle-alert')}
+    <span class="grow" style="margin-left:8px"><b>Installing needs Developer mode.</b> ${esc(i.install.message)}</span>
+    <span class="btn-row" style="margin:0 0 0 8px;flex-wrap:nowrap"><button class="btn btn-sm btn-outline" onclick="samsungDevModeSheet()">Show me how</button></span></div>`;
+  if (samsung.loading) return;
+  samsung.loading = true;
+  if (force || !samsung.catalog) {
+    cat.innerHTML = `<div class="loading" style="width:100%">${icon('loader-circle', 'spin')}</div>`;
+    tvBox.innerHTML = `<div class="loading">${icon('loader-circle', 'spin')}</div>`;
+  }
+  try {
+    const [catalog, tvApps] = await Promise.all([
+      samsungApi('/samsung/catalog?ip=' + encodeURIComponent(currentIp)),
+      i.paired ? samsungApi('/samsung/remote/apps?ip=' + encodeURIComponent(currentIp)) : Promise.resolve(null),
+    ]);
+    samsung.catalog = catalog.success ? catalog : null;
+    samsung.tvApps = tvApps && tvApps.success ? tvApps.apps : null;
+  } finally { samsung.loading = false; }
+  if (!isSamsung()) return;
+  sub.textContent = `${i.name}${samsung.catalog && samsung.catalog.tizen ? ' · Tizen ' + samsung.catalog.tizen : ''}`;
+  drawSamsungTvApps(); drawSamsungCatalog(); drawSamsungModules();
+}
+
+function drawSamsungTvApps() {
+  const box = document.getElementById('sapps-tv');
+  const helmApps = (samsung.catalog && samsung.catalog.installed) || [];
+  const helmIds = new Set(helmApps.map(a => a.app_id));
+  let list = samsung.tvApps;
+  if (!list) {
+    // Not paired: show what Helm can see over developer mode, and offer pairing.
+    const tail = samsung.info.paired ? '' :
+      `<div class="btn-row" style="margin-top:12px"><button class="btn btn-sm" onclick="samsungPair()">Pair the remote</button><span class="hint" style="margin:6px 0 0 4px">to see and open all of your TV's apps</span></div>`;
+    list = helmApps.map(a => ({ id: a.app_id, name: a.title, sideloaded: true }));
+    box.innerHTML = (list.length ? samsungAppGrid(list, helmIds) : emptyState('layout-grid', 'No added apps yet.')) + tail;
+    return;
+  }
+  // The TV's list, with apps Helm added first.
+  list = list.slice().sort((a, b) => (helmIds.has(b.id) - helmIds.has(a.id)) || a.name.localeCompare(b.name));
+  box.innerHTML = samsungAppGrid(list, helmIds);
+}
+
+function samsungAppGrid(list, helmIds) {
+  return `<div class="s-tv-grid">${list.map(a => {
+    const added = helmIds.has(a.id) || a.sideloaded;
+    const removable = added && /^[A-Za-z0-9]{10}\./.test(a.id);
+    return `<div class="s-tv-app${removable ? ' added' : ''}">
+      <button class="s-tv-open" title="Open ${esc(a.name)} on the TV" data-id="${esc(a.id)}" data-added="${added ? 1 : 0}" onclick="samsungOpenApp(this.dataset.id, this.dataset.added === '1')">
+        ${tile(a.name, null, true)}
+        <span class="meta"><span class="nm">${esc(a.name)}</span><span class="sub" style="display:block">${added ? 'Added with Helm' : 'Tap to open'}</span></span>
+      </button>
+      ${removable ? `<button class="s-tv-rm" title="Remove ${esc(a.name)}" aria-label="Remove ${esc(a.name)}" data-id="${esc(a.id)}" data-name="${esc(a.name)}" onclick="samsungUninstall(this.dataset.id, this.dataset.name)">${icon('trash-2')}</button>` : ''}
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function drawSamsungCatalog() {
+  const box = document.getElementById('sapps-catalog');
+  const c = samsung.catalog;
+  if (!c) { box.innerHTML = emptyState('circle-alert', "Couldn't load the app list."); return; }
+  box.innerHTML = c.apps.map(a => `
+    <div class="app-card">
+      ${tile(a.name)}
+      <div class="app-info">
+        <div class="app-name">${esc(a.name)}</div>
+        <div class="app-desc">${esc(a.desc)}</div>
+        <div class="app-meta">${esc(a.category)} · ${esc(a.source)}</div>
+      </div>
+      <div class="app-actions">
+        ${a.installed
+          ? `<button class="btn btn-sm btn-outline" data-id="${a.id}" data-name="${esc(a.name)}" onclick="samsungInstall({ catalog: this.dataset.id }, this.dataset.name)">Update</button>
+             ${a.app_id ? `<button class="btn btn-sm btn-ghost" data-id="${esc(a.app_id)}" onclick="samsungOpenApp(this.dataset.id, true)">Open</button>` : ''}`
+          : `<button class="btn btn-sm" data-id="${a.id}" data-name="${esc(a.name)}" onclick="samsungInstall({ catalog: this.dataset.id }, this.dataset.name)">Install</button>`}
+      </div>
+    </div>`).join('');
+}
+
+function drawSamsungModules() {
+  const box = document.getElementById('sapps-modules');
+  const c = samsung.catalog;
+  const mods = (c && c.modules) || [];
+  const paired = samsung.info.paired;
+  box.innerHTML = `<div class="card-title-row">${icon('sparkles')}TizenBrew modules</div>
+    <p class="card-sub">These go inside TizenBrew. On the TV, open TizenBrew, choose <b>Add Module</b> and select the text box${paired ? ', then tap <b>Type on TV</b>' : ''}.</p>
+    <div style="margin-top:6px">${mods.map(m => `<div class="s-module">
+      <div class="grow" style="min-width:0"><div class="tune-title">${esc(m.name)}</div><div class="tune-sub">${esc(m.desc)} · <code>${esc(m.module)}</code></div></div>
+      ${paired ? `<button class="btn btn-sm btn-outline" data-m="${esc(m.module)}" onclick="samsungText(this.dataset.m)">Type on TV</button>` : ''}
+    </div>`).join('')}</div>`;
+}
+
+async function samsungOpenApp(appId, added) {
+  let r;
+  if (samsung.info.paired) r = await samsungApi('/samsung/remote/launch', { ip: currentIp, app: appId });
+  if ((!r || !r.success) && added) r = await samsungApi('/samsung/open', { ip: currentIp, app: appId });
+  if (r && r.success) toast('Opening on your TV', 'success');
+  else if (!r) samsungPair();
+  else toast(r.error || "Couldn't open it", 'error');
+}
+
+async function samsungUninstall(appId, name) {
+  if (!await askConfirm(`Remove ${name}?`, 'This uninstalls it from your TV.', 'Remove', true)) return;
+  const r = await samsungApi('/samsung/uninstall', { ip: currentIp, app: appId });
+  if (r.success) toast(`${name} removed`, 'success'); else toast(r.error || "Couldn't remove it", 'error');
+  renderSamsungApps(true);
+}
+
+function samsungInstallFile(file) {
+  if (!file) return;
+  if (!/\.wgt$/i.test(file.name)) { toast('Choose a Samsung TV app file (.wgt)', 'error'); return; }
+  const reader = new FileReader();
+  reader.onload = () => samsungInstall({ data: String(reader.result).split(',')[1] }, file.name.replace(/\.wgt$/i, ''));
+  reader.onerror = () => toast("Couldn't read that file", 'error');
+  reader.readAsDataURL(file);
+}
+
+let samsungJobSeq = 0;
+async function samsungInstall(source, name, replace) {
+  if (!isSamsung()) return;
+  const seq = ++samsungJobSeq;
+  openOverlay();
+  const draw = (j) => sheet(`
+    <h2>Installing ${esc(j.title || name)}</h2>
+    <p class="lead">On ${esc(samsung.info.name)}</p>
+    <div class="s-job"><div class="bar"><div style="width:${j.percent || 0}%"></div></div>
+    <div class="step">${esc(j.step || 'Starting')}…</div></div>
+    <p class="hint">Keep the TV on until this finishes.</p>`);
+  draw({ percent: 0, step: 'Starting' });
+  const start = await samsungApi('/samsung/install', Object.assign({ ip: currentIp, name, replace: !!replace }, source));
+  if (!start.success) return samsungJobError({ error: start.error, kind: start.kind }, source, name);
+  let j = { state: 'running' };
+  while (j.state === 'running' && seq === samsungJobSeq) {
+    await new Promise(r => setTimeout(r, 600));
+    j = await samsungApi('/samsung/job?id=' + start.job);
+    if (j.state === 'running') draw(j);
+  }
+  if (seq !== samsungJobSeq) return;
+  if (j.state === 'done') return samsungJobDone(j);
+  if (j.state === 'needs_signin') return samsungSignInSheet(source, name, replace, j);
+  samsungJobError(j, source, name);
+}
+
+let samsungRetry = null;
+function samsungJobError(j, source, name) {
+  samsungRetry = { source, name };
+  const howto = j.kind === 'not_ready' || j.kind === 'sdb';
+  sheet(`
+    <h2>${esc(name)} didn't install</h2>
+    <div class="notice" style="margin-top:12px">${icon('circle-alert')}<span class="grow" style="margin-left:8px">${esc(j.error || 'Something went wrong.')}</span></div>
+    <div class="btn-row" style="margin-top:6px">
+      ${j.kind === 'other_copy' ? `<button class="btn" onclick="samsungInstall(samsungRetry.source, samsungRetry.name, true)">Remove the old copy and install</button>` : ''}
+      ${howto ? `<button class="btn" onclick="samsungDevModeSheet()">Show me how</button>` : ''}
+      ${j.kind === 'not_covered' || j.kind === 'expired' ? `<button class="btn" onclick="samsungResetCertificate()">Make a new certificate</button>` : ''}
+      <button class="btn btn-outline" onclick="samsungInstall(samsungRetry.source, samsungRetry.name)">Try again</button>
+      <button class="btn btn-ghost" onclick="closeOnboarding()">Close</button>
+    </div>`);
+  samsungRefreshInfo();
+}
+
+async function samsungResetCertificate() {
+  await samsungApi('/samsung/certificate/reset', {});
+  samsungInstall(samsungRetry.source, samsungRetry.name, true);
+}
+
+function samsungJobDone(j) {
+  const brew = j.after === 'tizenbrew';
+  sheet(`
+    <h2>${esc(j.title)} is installed</h2>
+    <p class="lead">It's in the Apps row on your TV.</p>
+    ${brew ? `<div class="steps-box"><div class="eyebrow">One more step for TizenBrew</div>
+      <div class="ostep"><span class="ostep-num">1</span><span>On the TV: <b>Apps</b>, press <b>1 2 3 4 5</b>, set <b>Host PC IP</b> to <span class="code-line">127.0.0.1</span>, then restart the TV. TizenBrew needs this to add modules.</span></div>
+      <div class="ostep"><span class="ostep-num">2</span><span>Open TizenBrew and choose <b>Add Module</b>. Helm can type module names for you from the Apps page.</span></div>
+      <div class="ostep"><span class="ostep-num">3</span><span>To install more apps with Helm later, set Host PC IP back to <span class="code-line" data-computer-ip></span> and restart.</span></div></div>` : ''}
+    <div class="btn-row" style="margin-top:16px">
+      ${j.app_id ? `<button class="btn" data-id="${esc(j.app_id)}" onclick="samsungOpenApp(this.dataset.id, true); closeOnboarding()">Open on TV</button>` : ''}
+      <button class="btn btn-outline" onclick="closeOnboarding()">Done</button>
+    </div>`);
+  fillComputerIp(document.getElementById('onboarding-content'));
+  samsungRefreshInfo().then(() => renderSamsungApps(true));
+}
+
+async function samsungSignInSheet(source, name, replace, job) {
+  const seq = samsungJobSeq;
+  sheet(`
+    <h2>Sign in to Samsung</h2>
+    <p class="lead">Samsung TVs only install apps signed for that TV. Samsung makes the signing certificate for free with a Samsung account, once. Helm keeps it on this computer.</p>
+    <div class="steps-box">
+      <div class="ostep"><span class="ostep-num">1</span><span>Sign in on Samsung's page (it opens in your browser)</span></div>
+      <div class="ostep"><span class="ostep-num">2</span><span>Come back here. The install continues by itself.</span></div>
+    </div>
+    <div class="info-box">${icon('info')}<span>Use a Samsung account with a password and an email address. "Sign in with Google" doesn't work for this.</span></div>
+    <button class="btn btn-block" id="s-signin-btn" onclick="samsungStartSignIn()" style="margin-top:18px">Sign in to Samsung</button>
+    <div class="status-line" id="s-signin-status"></div>`);
+  // Wait for the sign-in, then carry on with the same install.
+  for (let n = 0; n < 600 && seq === samsungJobSeq; n++) {
+    await new Promise(r => setTimeout(r, 1500));
+    const st = await samsungApi('/samsung/signin/status');
+    const line = document.getElementById('s-signin-status');
+    if (st.signed_in) { samsungInstall(source, name, replace); return; }
+    if (st.state === 'error' && line) { line.className = 'status-line bad'; line.textContent = st.error; }
+  }
+}
+
+async function samsungStartSignIn() {
+  const line = document.getElementById('s-signin-status');
+  // Open the window first (browsers only allow pop-ups straight from a click).
+  const win = window.open('about:blank', '_blank');
+  const r = await samsungApi('/samsung/signin/start', {});
+  if (!r.success) {
+    if (win) win.close();
+    if (line) { line.className = 'status-line bad'; line.textContent = r.error; }
+    return;
+  }
+  if (win) win.location = r.url;
+  else if (line) line.innerHTML = `Your browser blocked the window. <a href="${esc(r.url)}" target="_blank" rel="noopener">Open Samsung sign-in</a>`;
+  if (line && win) { line.className = 'status-line'; line.textContent = 'Waiting for you to sign in…'; }
+}
+
+function samsungDevModeSheet() {
+  openOverlay();
+  const i = samsung.info || {};
+  sheet(`
+    <h2>Turn on Developer mode</h2>
+    <p class="lead">Needed to install apps on ${esc(i.name || 'your Samsung TV')}. The remote works without it.</p>
+    <div class="steps-box">
+      <div class="eyebrow">With your TV remote</div>
+      ${ONBOARDING_STEPS.samsung.map((st, n) => `<div class="ostep"><span class="ostep-num">${n + 1}</span><span>${st}</span></div>`).join('')}
+    </div>
+    <div class="card" style="margin-top:14px;text-align:center"><div class="tune-sub">Host PC IP to type in</div><div class="ip-big" data-computer-ip></div></div>
+    ${i.install && !i.install.ready ? `<div class="notice">${icon('info')}<span class="grow" style="margin-left:8px">${esc(i.install.message)}</span></div>` : ''}
+    <div class="btn-row"><button class="btn" onclick="samsungCheckAgain(this)">${icon('refresh-cw')}Check again</button>
+      <button class="btn btn-ghost" onclick="closeOnboarding()">Close</button></div>`);
+  fillComputerIp(document.getElementById('onboarding-content'));
+}
+
+async function samsungCheckAgain(btn) {
+  if (btn) { btn.disabled = true; btn.innerHTML = icon('loader-circle', 'spin') + 'Checking'; }
+  const info = await samsungRefreshInfo();
+  if (info && info.install.ready) {
+    closeOnboarding();
+    toast('Ready to install apps', 'success');
+    if (document.getElementById('page-samsung-apps').classList.contains('active')) renderSamsungApps(true);
+  } else {
+    samsungDevModeSheet();
+  }
+}
+
+
+// ---- LG TVs and Rokus ----
+// Like Samsung, LG TVs (webOS) and Rokus don't run Android, so each gets its
+// own Helm: its own remote and its own Apps page with the apps that can be
+// sideloaded on it, in Developer Mode. The Mac/Windows server does the work
+// (lg.py and roku.py).
+const LG_KEYS = new Set(['power', 'input', 'mute', 'up', 'down', 'left', 'right', 'ok', 'back', 'home', 'menu',
+  'vol_up', 'vol_down', 'ch_up', 'ch_down', 'play_pause', 'rewind', 'ffwd', 'del', 'enter']);
+const ROKU_KEYS = new Set(['power', 'input', 'mute', 'up', 'down', 'left', 'right', 'ok', 'back', 'home', 'menu',
+  'vol_up', 'vol_down', 'ch_up', 'ch_down', 'play_pause', 'rewind', 'ffwd', 'del', 'enter']);
+const OTHER_NAMES = { lg: 'LG TV', roku: 'Roku' };
+let tvm = { kind: null, info: null, pairing: false, catalog: null, tvApps: null, dev: null, loading: false, showAll: false };
+
+function isLg() { return currentDeviceType === 'lg' && !!currentIp; }
+function isRoku() { return currentDeviceType === 'roku' && !!currentIp; }
+function isNoAdb() { return isSamsung() || isLg() || isRoku(); }
+function tvApi(path, body) { return samsungApi(path, body); }
+
+async function identifyTv(ip) {
+  try {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 9000);
+    const r = await fetch(`${API}/tv/identify?ip=${encodeURIComponent(ip)}`, { signal: ctl.signal });
+    clearTimeout(t);
+    if (!r.ok) return null;
+    return (await r.json()).type || null;
+  } catch (e) { return null; }
+}
+
+async function tvProbe(kind, ip) {
+  try {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 6000);
+    const r = await fetch(`${API}/${kind}/info?ip=${encodeURIComponent(ip)}`, { signal: ctl.signal });
+    clearTimeout(t);
+    if (!r.ok) return null;
+    const d = await r.json();
+    return d[kind] ? d : null;
+  } catch (e) { return null; }
+}
+
+async function connectOther(kind, ip, info, quiet) {
+  samsungLeave();
+  currentIp = ip;
+  currentDeviceType = kind;
+  tvm = { kind, info, pairing: false, catalog: null, tvApps: null, dev: null, loading: false, showAll: false };
+  document.body.classList.remove('is-lg', 'is-roku');
+  document.body.classList.add('is-' + kind);
+  installedPackages = [];
+  const name = info.name || OTHER_NAMES[kind];
+  rememberDevice(ip, name, kind);
+  const d = savedDevices.find(x => x.ip === ip);
+  if (d && info.mac && d.mac !== info.mac) { d.mac = info.mac; localStorage.setItem('savedDevices', JSON.stringify(savedDevices)); }
+  applyTheme(kind);
+  showConnected(name, ip);
+  renderTuneups();
+  renderOtherStatus();
+  if (document.getElementById('page-store').classList.contains('active')) showPage('store');
+  if (!quiet) toast(`Connected to ${name}`, 'success');
+  if (kind === 'lg') {
+    if (!info.paired && quiet) renderRemote();
+    else lgPair(true);
+  } else {
+    renderRemote();
+  }
+  otherDevRefresh();
+}
+
+function otherLeave() {
+  document.body.classList.remove('is-lg', 'is-roku');
+  tvm = { kind: null, info: null, pairing: false, catalog: null, tvApps: null, dev: null, loading: false, showAll: false };
+  for (const p of ['lg-apps', 'roku-apps']) {
+    if (document.getElementById('page-' + p).classList.contains('active')) { currentIp = ''; showPage('store'); }
+  }
+}
+
+async function otherRefreshInfo() {
+  if (!isLg() && !isRoku()) return null;
+  const info = await tvProbe(tvm.kind, currentIp);
+  if (info) tvm.info = info;
+  renderOtherStatus();
+  return info;
+}
+
+// Developer Mode: where it stands. For LG this also keeps it from running out.
+async function otherDevRefresh() {
+  if (!isLg() && !isRoku()) return null;
+  const kind = tvm.kind, ip = currentIp;
+  const d = await tvApi(`/${kind}/devmode?ip=${encodeURIComponent(ip)}`);
+  if (ip !== currentIp || kind !== tvm.kind) return null;
+  tvm.dev = d.success ? d : { ready: false, reason: 'error', message: d.error || "Couldn't check Developer Mode." };
+  if (d.extended) toast(`Developer Mode extended: ${Math.floor((d.hours_left || 0) / 24)} days left`, 'success');
+  renderOtherStatus();
+  const page = document.getElementById(`page-${kind}-apps`);
+  if (page && page.classList.contains('active')) drawOtherReady();
+  return tvm.dev;
+}
+
+function daysLeft(h) {
+  if (h == null) return '';
+  return h >= 48 ? `${Math.floor(h / 24)} days left` : `${Math.max(0, Math.floor(h))} hours left`;
+}
+
+function renderOtherStatus() {
+  const box = document.getElementById('tv-status');
+  if (!box) return;
+  if ((!isLg() && !isRoku()) || !tvm.info) { box.innerHTML = ''; return; }
+  const i = tvm.info, dev = tvm.dev;
+  let remote;
+  if (isRoku()) {
+    remote = `<span class="s-dot ok"></span><div class="grow"><div class="tune-title">Remote</div><div class="tune-sub">Ready. Rokus don't need pairing.</div></div>
+      <button class="btn btn-sm btn-outline" onclick="showPage('remote')">Open</button>`;
+  } else if (i.paired) {
+    remote = `<span class="s-dot ok"></span><div class="grow"><div class="tune-title">Remote</div><div class="tune-sub">Paired. Use the Remote tab.</div></div>
+      <button class="btn btn-sm btn-outline" onclick="showPage('remote')">Open</button>`;
+  } else if (tvm.pairing) {
+    remote = `<span class="s-dot warn"></span><div class="grow"><div class="tune-title">Remote</div><div class="tune-sub">On your TV, choose <b>Accept</b>…</div></div>${icon('loader-circle', 'spin')}`;
+  } else {
+    remote = `<span class="s-dot"></span><div class="grow"><div class="tune-title">Remote</div><div class="tune-sub">Pair once. The TV asks you to accept Helm.</div></div>
+      <button class="btn btn-sm" onclick="lgPair()">Pair</button>`;
+  }
+  let devRow;
+  if (!dev) {
+    devRow = `<span class="s-dot"></span><div class="grow"><div class="tune-title">Developer Mode</div><div class="tune-sub">Checking…</div></div>`;
+  } else if (dev.ready) {
+    const extra = isLg()
+      ? `${daysLeft(dev.hours_left) ? daysLeft(dev.hours_left) + ' · ' : ''}${dev.keep_on ? 'Helm keeps it on' : 'Helm leaves the timer alone'}`
+      : (i.sideloaded && i.sideloaded.title ? `Sideloaded: ${esc(i.sideloaded.title)}` : 'Ready to sideload channels.');
+    devRow = `<span class="s-dot ok"></span><div class="grow"><div class="tune-title">Developer Mode</div><div class="tune-sub">On. ${extra}</div></div>
+      ${isLg() ? `<button class="btn btn-sm btn-outline" onclick="lgExtend(this)">Extend</button>` : `<button class="btn btn-sm btn-outline" onclick="showPage('store')">Apps</button>`}`;
+  } else {
+    const fix = ['needs_key', 'key_changed', 'needs_password', 'bad_password'].includes(dev.reason);
+    devRow = `<span class="s-dot warn"></span><div class="grow"><div class="tune-title">Developer Mode</div><div class="tune-sub">${esc(dev.message)}</div></div>
+      <button class="btn btn-sm${fix ? '' : ' btn-outline'}" onclick="otherDevSheet()">${fix ? (isLg() ? 'Enter passphrase' : 'Enter password') : 'Show me how'}</button>`;
+  }
+  const keep = isLg() && dev && dev.ready ? `<div class="s-status-row"><span class="s-dot ${dev.keep_on ? 'ok' : ''}"></span>
+    <div class="grow"><div class="tune-title">Keep Developer Mode on</div><div class="tune-sub">LG turns it off after about 41 days and deletes homebrew apps. Helm extends it whenever it's connected.</div></div>
+    <label class="toggle"><input type="checkbox" ${dev.keep_on ? 'checked' : ''} onchange="lgKeepOn(this.checked)"><span class="slider"></span></label></div>` : '';
+  box.innerHTML = `<div class="card">
+    <div class="card-title-row">${icon('tv')}${isLg() ? 'LG TV' : 'Roku'}</div>
+    <div class="s-status-row">${remote}</div>
+    <div class="s-status-row">${devRow}</div>${keep}
+  </div>`;
+}
+
+// ---- LG remote ----
+async function lgPair(silent) {
+  if (!isLg() || tvm.pairing) return;
+  const ip = currentIp;
+  let r = await tvApi('/lg/remote/pair', { ip });
+  if (ip !== currentIp) return;
+  if (silent && r.state === 'paired') {
+    if (!tvm.info.paired) { tvm.info.paired = true; renderOtherStatus(); }
+    renderRemote();
+    return;
+  }
+  if (r.state === 'waiting') {
+    tvm.pairing = true;
+    renderOtherStatus(); renderRemote();
+    toast('On your TV, choose Accept to let Helm control it', 'info');
+  }
+  for (let n = 0; n < 70 && r.success && r.state === 'waiting' && ip === currentIp; n++) {
+    await new Promise(res => setTimeout(res, 1000));
+    r = await tvApi('/lg/remote/status?ip=' + encodeURIComponent(ip));
+  }
+  const wasAsking = tvm.pairing;
+  tvm.pairing = false;
+  if (ip !== currentIp) return;
+  if (r.state === 'paired') {
+    tvm.info.paired = true;
+    if (wasAsking || !silent) toast('Remote paired', 'success');
+  } else if (silent && r.state === 'error') {
+    tvm.info.paired = false;
+  } else {
+    tvm.info.paired = false;
+    toast(r.error || "Pairing didn't finish. Try again.", 'error');
+  }
+  renderOtherStatus(); renderRemote();
+  if (document.getElementById('page-lg-apps').classList.contains('active')) renderLgApps(true);
+}
+
+function otherRemoteUi() {
+  const i = tvm.info || {};
+  document.getElementById('remote-sub').textContent = `Controlling ${i.name || currentName} · ${isLg() ? 'LG' : 'Roku'} remote`;
+  const notice = document.getElementById('remote-notice');
+  if (isLg() && tvm.pairing) {
+    notice.innerHTML = `<div class="notice">${icon('loader-circle', 'spin')}<span class="grow" style="margin-left:8px">On your TV, choose <b>Accept</b> to let Helm control it.</span></div>`;
+  } else if (isLg() && !i.paired) {
+    notice.innerHTML = `<div class="notice">${icon('circle-alert')}<span class="grow" style="margin-left:8px">Pair Helm with your TV to use the remote. The TV asks once.</span><button class="btn btn-sm btn-outline" onclick="lgPair()">Pair</button></div>`;
+  } else {
+    notice.innerHTML = '';
+  }
+}
+
+async function otherPress(key) {
+  const kind = tvm.kind;
+  if (!(kind === 'lg' ? LG_KEYS : ROKU_KEYS).has(key)) { toast(`${OTHER_NAMES[kind]}s don't have that button.`, 'error'); return; }
+  const ip = currentIp;
+  const r = await tvApi(kind === 'lg' ? '/lg/remote/key' : '/roku/key', { ip, key });
+  if (r.success) return;
+  if (r.kind === 'not_paired') { lgPair(); return; }
+  if (key === 'power') {
+    const mac = tvMac(ip) || (tvm.info && tvm.info.mac);
+    if (mac || kind === 'lg') {
+      const w = await tvApi(`/${kind}/wake`, { ip, mac: mac || '' });
+      if (w.success) { toast('Turning your TV on…', 'info'); return; }
+    }
+  }
+  toast(r.error || "Couldn't send that", 'error');
+}
+
+async function otherText(text) {
+  const r = await tvApi(isLg() ? '/lg/remote/text' : '/roku/text', { ip: currentIp, text });
+  if (r.success) { toast('Sent to your TV', 'success'); return true; }
+  if (r.kind === 'not_paired') lgPair();
+  else toast(r.error || "Couldn't type that", 'error');
+  return false;
+}
+
+// ---- Developer Mode setup sheets ----
+function otherDevSheet() {
+  openOverlay();
+  const dev = tvm.dev || {};
+  const i = tvm.info || {};
+  if (isLg()) {
+    const ask = dev.dev_mode && ['needs_key', 'key_changed', 'bad_passphrase', 'key_server_off'].includes(dev.reason || 'needs_key');
+    sheet(`
+      <h2>Turn on Developer Mode</h2>
+      <p class="lead">Needed to install homebrew apps on ${esc(i.name || 'your LG TV')}. The remote works without it.</p>
+      <div class="steps-box">
+        <div class="eyebrow">On the TV</div>
+        ${ONBOARDING_STEPS.lg.map((st, n) => `<div class="ostep"><span class="ostep-num">${n + 1}</span><span>${st}</span></div>`).join('')}
+      </div>
+      ${i.paired ? `<div class="btn-row" style="margin-top:6px"><button class="btn btn-outline" onclick="lgOpenDevApp(this)">${icon('tv')}Open Developer Mode on the TV</button></div>` : ''}
+      <div class="card" style="margin-top:14px">
+        <div class="tune-title">Passphrase</div>
+        <div class="tune-sub">The 6 letters and numbers next to <b>Key Server</b> in the Developer Mode app.</div>
+        <div class="field-row" style="margin-top:10px"><input id="lg-phrase" class="input" placeholder="e.g. A1B2C3" maxlength="16" autocomplete="off" autocapitalize="characters" onkeydown="if(event.key==='Enter')lgSaveKey()">
+        <button class="btn" id="lg-phrase-btn" onclick="lgSaveKey()">Connect</button></div>
+        <div class="status-line" id="lg-phrase-status">${dev.message && !ask ? '' : ''}</div>
+      </div>
+      ${dev.message && dev.reason !== 'needs_key' ? `<div class="notice">${icon('info')}<span class="grow" style="margin-left:8px">${esc(dev.message)}</span></div>` : ''}
+      <div class="btn-row"><button class="btn btn-ghost" onclick="otherCheckAgain(this)">${icon('refresh-cw')}Check again</button>
+        <button class="btn btn-ghost" onclick="closeOnboarding()">Close</button></div>`);
+    return;
+  }
+  sheet(`
+    <h2>Turn on Developer Mode</h2>
+    <p class="lead">Needed to sideload channels on ${esc(i.name || 'your Roku')}. The remote works without it.</p>
+    ${dev.dev_enabled ? '' : `<div class="btn-row" style="margin-top:4px"><button class="btn" onclick="rokuStartDevMode(this)">${icon('zap')}Open Developer Settings on the Roku</button></div>
+      <p class="hint">Helm presses Home 3 times, Up 2 times, Right, Left, Right, Left, Right for you.</p>`}
+    <div class="steps-box">
+      <div class="eyebrow">On the Roku</div>
+      ${ONBOARDING_STEPS.roku.map((st, n) => `<div class="ostep"><span class="ostep-num">${n + 1}</span><span>${st}</span></div>`).join('')}
+    </div>
+    ${dev.dev_enabled ? `<div class="card" style="margin-top:14px">
+      <div class="tune-title">Developer Mode password</div>
+      <div class="tune-sub">The web server password you chose on the Roku. Helm keeps it on this computer.</div>
+      <div class="field-row" style="margin-top:10px"><input id="roku-pw" class="input" type="password" placeholder="Password" autocomplete="off" onkeydown="if(event.key==='Enter')rokuSavePassword()">
+      <button class="btn" id="roku-pw-btn" onclick="rokuSavePassword()">Connect</button></div>
+      <div class="status-line" id="roku-pw-status"></div></div>` : ''}
+    ${dev.message && !['devmode_off', 'needs_password'].includes(dev.reason) ? `<div class="notice">${icon('info')}<span class="grow" style="margin-left:8px">${esc(dev.message)}</span></div>` : ''}
+    <div class="btn-row"><button class="btn btn-ghost" onclick="otherCheckAgain(this)">${icon('refresh-cw')}Check again</button>
+      <button class="btn btn-ghost" onclick="closeOnboarding()">Close</button></div>`);
+}
+
+async function otherCheckAgain(btn) {
+  if (btn) { btn.disabled = true; btn.innerHTML = icon('loader-circle', 'spin') + 'Checking'; }
+  await otherRefreshInfo();
+  const d = await otherDevRefresh();
+  if (d && d.ready) {
+    closeOnboarding();
+    toast('Ready to install apps', 'success');
+    const page = document.getElementById(`page-${tvm.kind}-apps`);
+    if (page && page.classList.contains('active')) (isLg() ? renderLgApps : renderRokuApps)(true);
+  } else {
+    otherDevSheet();
+  }
+}
+
+async function lgOpenDevApp(btn) {
+  const r = await tvApi('/lg/devmode/open', { ip: currentIp });
+  if (!r.success) { toast(r.error || "Couldn't open it", 'error'); return; }
+  toast(r.opened === 'devmode' ? 'Developer Mode is open on your TV' : 'The LG Content Store is open on your TV. Search for Developer Mode.', 'info');
+}
+
+async function lgSaveKey() {
+  const input = document.getElementById('lg-phrase');
+  const btn = document.getElementById('lg-phrase-btn');
+  const line = document.getElementById('lg-phrase-status');
+  const phrase = input.value.trim();
+  if (!phrase) { input.focus(); return; }
+  btn.disabled = true; btn.innerHTML = icon('loader-circle', 'spin');
+  const r = await tvApi('/lg/devmode/key', { ip: currentIp, passphrase: phrase });
+  btn.disabled = false; btn.textContent = 'Connect';
+  if (r.success && r.ready) {
+    tvm.dev = r;
+    closeOnboarding();
+    toast('Developer Mode connected', 'success');
+    renderOtherStatus();
+    if (document.getElementById('page-lg-apps').classList.contains('active')) renderLgApps(true);
+    return;
+  }
+  line.className = 'status-line bad';
+  line.textContent = r.error || r.message || "That didn't work.";
+}
+
+async function lgExtend(btn) {
+  if (btn) { btn.disabled = true; btn.innerHTML = icon('loader-circle', 'spin'); }
+  const r = await tvApi('/lg/devmode/extend', { ip: currentIp });
+  if (r.success) { tvm.dev = r; toast(`Developer Mode extended: ${daysLeft(r.hours_left) || 'done'}`, 'success'); }
+  else toast(r.error || "Couldn't extend it", 'error');
+  renderOtherStatus();
+}
+
+async function lgKeepOn(on) {
+  await tvApi('/lg/devmode/keep', { ip: currentIp, on });
+  if (tvm.dev) tvm.dev.keep_on = on;
+  renderOtherStatus();
+}
+
+async function rokuStartDevMode(btn) {
+  if (btn) { btn.disabled = true; btn.innerHTML = icon('loader-circle', 'spin') + 'Pressing buttons…'; }
+  const r = await tvApi('/roku/devmode/start', { ip: currentIp });
+  if (btn) { btn.disabled = false; btn.innerHTML = icon('zap') + 'Press the buttons again'; }
+  if (r.success) toast('Developer Settings should be on your TV now', 'info');
+  else toast(r.error || "Couldn't press the buttons", 'error');
+}
+
+async function rokuSavePassword() {
+  const input = document.getElementById('roku-pw');
+  const btn = document.getElementById('roku-pw-btn');
+  const line = document.getElementById('roku-pw-status');
+  if (!input.value) { input.focus(); return; }
+  btn.disabled = true; btn.innerHTML = icon('loader-circle', 'spin');
+  const r = await tvApi('/roku/devmode/password', { ip: currentIp, password: input.value });
+  btn.disabled = false; btn.textContent = 'Connect';
+  if (r.success && r.ready) {
+    tvm.dev = r;
+    closeOnboarding();
+    toast('Ready to sideload channels', 'success');
+    renderOtherStatus();
+    if (document.getElementById('page-roku-apps').classList.contains('active')) renderRokuApps(true);
+    return;
+  }
+  line.className = 'status-line bad';
+  line.textContent = r.error || "That didn't work.";
+}
+
+function drawOtherReady() {
+  const kind = tvm.kind;
+  const box = document.getElementById(`${kind}apps-ready`);
+  if (!box) return;
+  const dev = tvm.dev;
+  if (!dev || dev.ready) { box.innerHTML = ''; return; }
+  const what = kind === 'lg' ? 'Installing homebrew apps' : 'Sideloading';
+  box.innerHTML = `<div class="notice" style="align-items:flex-start">${icon('circle-alert')}
+    <span class="grow" style="margin-left:8px"><b>${what} needs Developer Mode.</b> ${esc(dev.message)}</span>
+    <span class="btn-row" style="margin:0 0 0 8px;flex-wrap:nowrap"><button class="btn btn-sm btn-outline" onclick="otherDevSheet()">Show me how</button></span></div>`;
+}
+
+// An app icon from a URL, with the usual coloured monogram underneath in case it doesn't load.
+function iconTile(name, url, small) {
+  const c = hashColor(name);
+  return `<span class="tile${small ? ' sm' : ''}${isLight(c) ? ' dark' : ''} has-img" style="background-color:${c}">${esc(monogram(name))}${url
+    ? `<img src="${esc(url)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</span>`;
+}
+function tvIconUrl(u) { return u && u.startsWith('/') ? API + u : u; }
+
+function otherAppGrid(list, kind) {
+  return `<div class="s-tv-grid">${list.map(a => {
+    const removable = a.added;
+    return `<div class="s-tv-app${removable ? ' added' : ''}">
+      <button class="s-tv-open" title="Open ${esc(a.name)} on the TV" data-id="${esc(a.id)}" onclick="otherOpenApp(this.dataset.id)">
+        ${iconTile(a.name, tvIconUrl(a.icon), true)}
+        <span class="meta"><span class="nm">${esc(a.name)}</span><span class="sub" style="display:block">${a.added ? (kind === 'roku' ? 'Sideloaded' : 'Added with Helm') : a.active ? 'Open now' : 'Tap to open'}</span></span>
+      </button>
+      ${removable ? `<button class="s-tv-rm" title="Remove ${esc(a.name)}" aria-label="Remove ${esc(a.name)}" data-id="${esc(a.id)}" data-name="${esc(a.name)}" onclick="otherUninstall(this.dataset.id, this.dataset.name)">${icon('trash-2')}</button>` : ''}
+    </div>`;
+  }).join('')}</div>`;
+}
+
+async function otherOpenApp(appId) {
+  let r;
+  if (isRoku()) r = await tvApi('/roku/launch', { ip: currentIp, app: appId });
+  else r = await tvApi('/lg/open', { ip: currentIp, app: appId });
+  if (r && r.success) toast('Opening on your TV', 'success');
+  else if (r && r.kind === 'not_paired') lgPair();
+  else toast((r && r.error) || "Couldn't open it", 'error');
+}
+
+async function otherUninstall(appId, name) {
+  const roku = isRoku();
+  if (!await askConfirm(`Remove ${name}?`, roku ? 'This removes the sideloaded channel from your Roku.' : 'This uninstalls it from your TV.', 'Remove', true)) return;
+  const r = await tvApi(roku ? '/roku/uninstall' : '/lg/uninstall', roku ? { ip: currentIp } : { ip: currentIp, app: appId });
+  if (r.success) toast(`${name} removed`, 'success'); else toast(r.error || "Couldn't remove it", 'error');
+  await otherRefreshInfo();
+  (roku ? renderRokuApps : renderLgApps)(true);
+}
+
+// ---- LG apps page ----
+async function renderLgApps(force) {
+  if (!isLg()) return;
+  const sub = document.getElementById('lgapps-sub');
+  const tvBox = document.getElementById('lgapps-tv');
+  const cat = document.getElementById('lgapps-catalog');
+  const i = tvm.info;
+  sub.textContent = `${i.name}${i.webos ? ' · webOS ' + i.webos : ''}`;
+  drawOtherReady();
+  if (!tvm.dev || force) otherDevRefresh();
+  if (tvm.loading) return;
+  tvm.loading = true;
+  if (force || !tvm.catalog) {
+    cat.innerHTML = `<div class="loading" style="width:100%">${icon('loader-circle', 'spin')}</div>`;
+    tvBox.innerHTML = `<div class="loading">${icon('loader-circle', 'spin')}</div>`;
+  }
+  try {
+    const [catalog, tvApps] = await Promise.all([
+      tvApi('/lg/catalog?ip=' + encodeURIComponent(currentIp)),
+      i.paired ? tvApi('/lg/remote/apps?ip=' + encodeURIComponent(currentIp)) : Promise.resolve(null),
+    ]);
+    tvm.catalog = catalog.success ? catalog : null;
+    tvm.tvApps = tvApps && tvApps.success ? tvApps.apps : null;
+  } finally { tvm.loading = false; }
+  if (!isLg()) return;
+  if (tvm.catalog && tvm.catalog.webos) sub.textContent = `${i.name} · webOS ${tvm.catalog.webos}`;
+  drawLgTvApps(); drawLgCatalog();
+}
+
+function drawLgTvApps() {
+  const box = document.getElementById('lgapps-tv');
+  const helm = (tvm.catalog && tvm.catalog.installed) || [];
+  const helmIds = new Set(helm.map(a => a.id));
+  let list;
+  if (tvm.tvApps) {
+    list = tvm.tvApps.map(a => ({ id: a.id, name: a.name, icon: a.icon, added: helmIds.has(a.id) }))
+      .sort((a, b) => (b.added - a.added) || a.name.localeCompare(b.name));
+  } else {
+    list = helm.map(a => ({ id: a.id, name: a.title, added: true }));
+  }
+  const tail = tvm.info.paired ? '' :
+    `<div class="btn-row" style="margin-top:12px"><button class="btn btn-sm" onclick="lgPair()">Pair the remote</button><span class="hint" style="margin:6px 0 0 4px">to see and open all of your TV's apps</span></div>`;
+  box.innerHTML = (list.length ? otherAppGrid(list, 'lg') : emptyState('layout-grid', 'No homebrew apps yet.')) + tail;
+}
+
+function lgAppCard(a) {
+  const ready = tvm.dev && tvm.dev.ready;
+  let action, note = '';
+  if (a.root) { action = ''; note = 'Needs a rooted TV'; }
+  else if (!a.fits) { action = ''; note = `Needs webOS ${a.requires.replace(/^[>=<\s]+/, '')}+`; }
+  else if (a.installed) {
+    action = `<button class="btn btn-sm btn-outline" data-id="${esc(a.id)}" data-name="${esc(a.name)}" onclick="otherInstall({ catalog: this.dataset.id }, this.dataset.name)">Update</button>
+      <button class="btn btn-sm btn-ghost" data-id="${esc(a.id)}" onclick="otherOpenApp(this.dataset.id)">Open</button>`;
+  } else {
+    action = `<button class="btn btn-sm" ${ready ? '' : 'disabled title="Turn on Developer Mode first"'} data-id="${esc(a.id)}" data-name="${esc(a.name)}" onclick="otherInstall({ catalog: this.dataset.id }, this.dataset.name)">Install</button>`;
+  }
+  const ver = a.installed && a.installed_version ? `Installed ${esc(a.installed_version)}` : a.version ? `Version ${esc(a.version)}` : '';
+  return `<div class="app-card${a.root || !a.fits ? ' dim' : ''}">
+    ${iconTile(a.name, a.icon)}
+    <div class="app-info">
+      <div class="app-name">${esc(a.name)}</div>
+      <div class="app-desc">${esc(a.desc || '')}</div>
+      <div class="app-meta">${esc(a.category)}${ver ? ' · ' + ver : ''}${note ? ' · <b>' + esc(note) + '</b>' : ''}</div>
+    </div>
+    <div class="app-actions">${action}</div>
+  </div>`;
+}
+
+function drawLgCatalog() {
+  const box = document.getElementById('lgapps-catalog');
+  const more = document.getElementById('lgapps-more');
+  const c = tvm.catalog;
+  if (!c) { box.innerHTML = emptyState('circle-alert', "Couldn't load the homebrew list."); more.innerHTML = ''; return; }
+  const featured = c.apps.filter(a => a.featured);
+  const rest = c.apps.filter(a => !a.featured);
+  box.innerHTML = featured.map(lgAppCard).join('') +
+    (c.online ? '' : `<div class="hint" style="width:100%">The webOS Homebrew repository didn't answer, so this is Helm's built-in list.</div>`);
+  if (!rest.length) { more.innerHTML = ''; return; }
+  more.innerHTML = `<h2 class="section-head">More homebrew <span class="count">${rest.length}</span></h2>
+    <div class="store-grid">${(tvm.showAll ? rest : rest.slice(0, 6)).map(lgAppCard).join('')}</div>
+    ${rest.length > 6 ? `<div class="btn-row"><button class="btn btn-sm btn-outline" onclick="tvm.showAll=!tvm.showAll;drawLgCatalog()">${tvm.showAll ? 'Show fewer' : 'Show all ' + rest.length}</button></div>` : ''}`;
+}
+
+function otherInstallFile(file) {
+  if (!file) return;
+  const lgFile = isLg();
+  const ext = lgFile ? /\.ipk$/i : /\.zip$/i;
+  if (!ext.test(file.name)) { toast(lgFile ? 'Choose a webOS app file (.ipk)' : 'Choose a Roku channel file (.zip)', 'error'); return; }
+  const reader = new FileReader();
+  reader.onload = () => otherInstall({ data: String(reader.result).split(',')[1] }, file.name.replace(/\.(ipk|zip)$/i, ''));
+  reader.onerror = () => toast("Couldn't read that file", 'error');
+  reader.readAsDataURL(file);
+}
+
+// ---- Roku apps page ----
+async function renderRokuApps(force) {
+  if (!isRoku()) return;
+  const sub = document.getElementById('rokuapps-sub');
+  const tvBox = document.getElementById('rokuapps-tv');
+  const cat = document.getElementById('rokuapps-catalog');
+  const i = tvm.info;
+  sub.textContent = `${i.name}${i.software ? ' · Roku OS ' + i.software : ''}`;
+  drawOtherReady();
+  if (!tvm.dev || force) otherDevRefresh();
+  if (tvm.loading) return;
+  tvm.loading = true;
+  if (force || !tvm.catalog) {
+    cat.innerHTML = `<div class="loading" style="width:100%">${icon('loader-circle', 'spin')}</div>`;
+    tvBox.innerHTML = `<div class="loading">${icon('loader-circle', 'spin')}</div>`;
+  }
+  try {
+    const [catalog, tvApps, store] = await Promise.all([
+      tvApi('/roku/catalog?ip=' + encodeURIComponent(currentIp)),
+      tvApi('/roku/apps?ip=' + encodeURIComponent(currentIp)),
+      tvm.store ? Promise.resolve({ success: true, channels: tvm.store }) : tvApi('/roku/store'),
+    ]);
+    tvm.catalog = catalog.success ? catalog : null;
+    tvm.tvApps = tvApps.success ? tvApps.apps : null;
+    tvm.store = store.success ? store.channels : [];
+  } finally { tvm.loading = false; }
+  if (!isRoku()) return;
+  drawRokuTvApps(); drawRokuCatalog(); drawRokuStore();
+}
+
+function drawRokuTvApps() {
+  const box = document.getElementById('rokuapps-tv');
+  const list = (tvm.tvApps || []).filter(a => a.type !== 'tvin')
+    .map(a => ({ id: a.id, name: a.name, icon: a.icon, added: a.id === 'dev', active: a.active }))
+    .sort((a, b) => (b.added - a.added) || a.name.localeCompare(b.name));
+  box.innerHTML = list.length ? otherAppGrid(list, 'roku') : emptyState('layout-grid', tvm.tvApps ? 'No channels yet.' : "Couldn't load the Roku's channels.");
+}
+
+function drawRokuCatalog() {
+  const box = document.getElementById('rokuapps-catalog');
+  const slot = document.getElementById('rokuapps-slot');
+  const c = tvm.catalog;
+  if (!c) { box.innerHTML = emptyState('circle-alert', "Couldn't load the list."); slot.innerHTML = ''; return; }
+  const ready = tvm.dev && tvm.dev.ready;
+  const cur = c.sideloaded;
+  slot.innerHTML = `<div class="notice" style="align-items:flex-start">${icon('info')}<span class="grow" style="margin-left:8px">
+    A Roku keeps <b>one</b> sideloaded channel at a time. ${cur ? `Right now it's <b>${esc(cur.name)}</b>${cur.version ? ' ' + esc(cur.version) : ''}; installing another replaces it.` : 'Nothing is sideloaded right now.'}</span>
+    ${cur ? `<span class="btn-row" style="margin:0 0 0 8px;flex-wrap:nowrap"><button class="btn btn-sm btn-outline" onclick="otherUninstall('dev', '${esc(cur.name).replace(/'/g, '&#39;')}')">Remove</button></span>` : ''}</div>`;
+  box.innerHTML = c.apps.map(a => `
+    <div class="app-card">
+      ${tile(a.name)}
+      <div class="app-info">
+        <div class="app-name">${esc(a.name)}</div>
+        <div class="app-desc">${esc(a.desc)}</div>
+        <div class="app-meta">${esc(a.category)} · ${esc(a.source)}</div>
+      </div>
+      <div class="app-actions">
+        ${a.installed
+          ? `<button class="btn btn-sm btn-outline" data-id="${a.id}" data-name="${esc(a.name)}" onclick="otherInstall({ catalog: this.dataset.id }, this.dataset.name)">Update</button>
+             <button class="btn btn-sm btn-ghost" onclick="otherOpenApp('dev')">Open</button>`
+          : `<button class="btn btn-sm" ${ready ? '' : 'disabled title="Turn on Developer Mode first"'} data-id="${a.id}" data-name="${esc(a.name)}" onclick="otherInstall({ catalog: this.dataset.id }, this.dataset.name)">Install</button>`}
+      </div>
+    </div>`).join('');
+}
+
+function drawRokuStore() {
+  const box = document.getElementById('rokuapps-store');
+  const have = new Set((tvm.tvApps || []).map(a => a.id));
+  box.innerHTML = `<div class="s-tv-grid">${(tvm.store || []).map(s => `<div class="s-tv-app">
+    <button class="s-tv-open" data-id="${esc(s.id)}" data-name="${esc(s.name)}" onclick="${have.has(s.id) ? 'otherOpenApp(this.dataset.id)' : 'rokuStorePage(this.dataset.id, this.dataset.name)'}">
+      ${tile(s.name, null, true)}
+      <span class="meta"><span class="nm">${esc(s.name)}</span><span class="sub" style="display:block">${have.has(s.id) ? 'On your Roku · Open' : 'Get it on the Roku'}</span></span>
+    </button></div>`).join('')}</div>`;
+}
+
+async function rokuStorePage(id, name) {
+  const r = await tvApi('/roku/store', { ip: currentIp, app: id });
+  if (r.success) toast(`${name} is open in the Roku Channel Store on your TV. Choose Add channel there.`, 'info');
+  else toast(r.error || "Couldn't open the store", 'error');
+}
+
+// ---- installing (LG and Roku) ----
+let otherJobSeq = 0, otherRetry = null;
+async function otherInstall(source, name) {
+  if (!isLg() && !isRoku()) return;
+  const kind = tvm.kind;
+  if (kind === 'roku') {
+    const cur = tvm.catalog && tvm.catalog.sideloaded;
+    const same = cur && source.catalog && cur.catalog === source.catalog;
+    if (cur && !same && !await askConfirm(`Replace ${cur.name}?`, `A Roku keeps one sideloaded channel. Installing ${name} removes ${cur.name}.`, 'Replace')) return;
+  }
+  const seq = ++otherJobSeq;
+  openOverlay();
+  const tvName = (tvm.info && tvm.info.name) || OTHER_NAMES[kind];
+  const draw = (j) => sheet(`
+    <h2>Installing ${esc(j.title || name)}</h2>
+    <p class="lead">On ${esc(tvName)}</p>
+    <div class="s-job"><div class="bar"><div style="width:${j.percent || 0}%"></div></div>
+    <div class="step">${esc(j.step || 'Starting')}…</div></div>
+    <p class="hint">Keep the TV on until this finishes.</p>`);
+  draw({ percent: 0, step: 'Starting' });
+  const start = await tvApi(`/${kind}/install`, Object.assign({ ip: currentIp, name }, source));
+  if (!start.success) return otherJobError({ error: start.error, kind: start.reason || start.kind }, source, name);
+  let j = { state: 'running' };
+  while (j.state === 'running' && seq === otherJobSeq) {
+    await new Promise(r => setTimeout(r, 600));
+    j = await tvApi(`/${kind}/job?id=` + start.job);
+    if (j.state === 'running') draw(j);
+  }
+  if (seq !== otherJobSeq) return;
+  if (j.state === 'done') return otherJobDone(j);
+  otherJobError(j, source, name);
+}
+
+function otherJobError(j, source, name) {
+  otherRetry = { source, name };
+  const setup = ['devmode_off', 'needs_key', 'key_changed', 'key_server_off', 'not_ready', 'needs_password', 'bad_password', 'installer_off', 'off'].includes(j.kind);
+  sheet(`
+    <h2>${esc(name)} didn't install</h2>
+    <div class="notice" style="margin-top:12px">${icon('circle-alert')}<span class="grow" style="margin-left:8px">${esc(j.error || 'Something went wrong.')}</span></div>
+    <div class="btn-row" style="margin-top:6px">
+      ${setup ? `<button class="btn" onclick="otherDevRefresh().then(otherDevSheet)">Set up Developer Mode</button>` : ''}
+      <button class="btn btn-outline" onclick="otherInstall(otherRetry.source, otherRetry.name)">Try again</button>
+      <button class="btn btn-ghost" onclick="closeOnboarding()">Close</button>
+    </div>`);
+  otherDevRefresh();
+}
+
+function otherJobDone(j) {
+  const roku = isRoku();
+  const hb = !roku && j.app_id === 'org.webosbrew.hbchannel';
+  sheet(`
+    <h2>${esc(j.title)} is ${j.same ? 'already installed' : 'installed'}</h2>
+    <p class="lead">${roku ? "It's at the end of the channel list on your Roku (and it's open now)." : "It's in the apps row on your TV."}</p>
+    ${hb ? `<div class="info-box">${icon('info')}<span>Homebrew Channel lets you browse and update homebrew apps on the TV itself. Helm keeps Developer Mode on so they don't get deleted.</span></div>` : ''}
+    <div class="btn-row" style="margin-top:16px">
+      <button class="btn" data-id="${esc(roku ? 'dev' : (j.app_id || ''))}" onclick="otherOpenApp(this.dataset.id); closeOnboarding()">Open on TV</button>
+      <button class="btn btn-outline" onclick="closeOnboarding()">Done</button>
+    </div>`);
+  otherRefreshInfo().then(() => (roku ? renderRokuApps : renderLgApps)(true));
+}
+
+
+// ---- App updates and "Move to a new TV" (Android TVs; tvapps.py) ----
+let updateSources = new Set();
+let appUpdates = null;           // {pkg: entry} for the connected TV
+fetch(`${API}/apps/sources`).then(r => r.json()).then(d => { updateSources = new Set(d.packages || []); }).catch(() => {});
+
+function jobPoll(id, onStep) {
+  return new Promise(resolve => {
+    const tick = async () => {
+      let j;
+      try { j = await (await fetch(`${API}/apps/job?id=${encodeURIComponent(id)}`)).json(); } catch (e) { j = { state: 'running' }; }
+      if (j.state === 'running') { if (onStep) onStep(j); setTimeout(tick, 600); } else resolve(j);
+    };
+    tick();
+  });
+}
+async function appsPost(path, body) {
+  try {
+    const r = await fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    return await r.json();
+  } catch (e) { return { success: false, error: "Helm's server didn't answer." }; }
+}
+
+async function loadUpdates() {
+  const box = document.getElementById('updates-box');
+  if (!box) return;
+  if (!currentIp || isNoAdb()) { box.innerHTML = ''; appUpdates = null; return; }
+  const ip = currentIp;
+  let d;
+  try { d = await (await fetch(`${API}/apps/updates?ip=${encodeURIComponent(ip)}`)).json(); } catch (e) { d = { success: false }; }
+  if (ip !== currentIp) return;
+  if (!d.success) { box.innerHTML = ''; return; }
+  appUpdates = {};
+  for (const a of d.apps) appUpdates[a.pkg] = a;
+  drawUpdates();
+  decorateAppRows();
+}
+
+function drawUpdates() {
+  const box = document.getElementById('updates-box');
+  if (!box || !appUpdates) return;
+  const list = Object.values(appUpdates).filter(a => a.update);
+  if (!list.length) {
+    const tracked = Object.values(appUpdates).filter(a => a.how === 'helm').length;
+    box.innerHTML = tracked ? `<div class="upd-ok">${icon('circle-check')}<span>Your apps are up to date</span></div>` : '';
+    return;
+  }
+  box.innerHTML = `<div class="notice upd-notice">${icon('download')}
+    <span class="grow" style="margin-left:8px"><b>${list.length} update${list.length === 1 ? '' : 's'} available:</b> ${list.map(a => esc(a.name) + ' ' + esc(a.latest)).join(', ')}</span>
+    <span class="btn-row" style="margin:0 0 0 8px;flex-wrap:nowrap"><button class="btn btn-sm" onclick="updateAll()">Update all</button></span></div>`;
+}
+
+function decorateAppRows() {
+  if (!appUpdates) return;
+  document.querySelectorAll('#apps-list [data-upd]').forEach(el => {
+    const a = appUpdates[el.getAttribute('data-upd')];
+    if (!a) { el.innerHTML = ''; return; }
+    if (a.update) el.innerHTML = `<button class="btn btn-sm" data-pkg="${esc(a.pkg)}" onclick="updateOne(this.dataset.pkg)">Update to ${esc(a.latest)}</button>`;
+    else if (a.how === 'store') el.innerHTML = `<button class="btn btn-sm btn-ghost" title="Updates come from the ${esc(a.store)}" data-pkg="${esc(a.pkg)}" onclick="openStoreFor(this.dataset.pkg)">${a.store.includes('Amazon') ? 'Appstore' : 'Play Store'}</button>`;
+    else el.innerHTML = '';
+    const v = el.parentNode.querySelector('.pkg-id');
+    if (v && a.installed && !v.dataset.v) { v.dataset.v = 1; v.textContent += ' · ' + a.installed; }
+  });
+}
+
+async function openStoreFor(pkg) {
+  const r = await appsPost('/apps/open-store', { ip: currentIp, pkg });
+  toast(r.success ? 'Opened its store page on your TV' : (r.error || "Couldn't open the store"), r.success ? 'info' : 'error');
+}
+
+function jobSheet(title, j) {
+  sheet(`<h2>${esc(title)}</h2><p class="lead">On ${esc(currentName || currentIp)}</p>
+    <div class="s-job"><div class="bar"><div style="width:${j.percent || 0}%"></div></div><div class="step">${esc(j.step || 'Starting')}…</div></div>
+    <p class="hint">Keep the TV on until this finishes.</p>`);
+}
+
+async function updateOne(pkg, replace) {
+  const a = (appUpdates && appUpdates[pkg]) || { name: pkg };
+  openOverlay();
+  jobSheet(`Updating ${a.name}`, { percent: 0 });
+  const start = await appsPost('/apps/update', { ip: currentIp, pkg, replace: !!replace });
+  if (!start.success) { updateFailed(a, { error: start.error }); return; }
+  const j = await jobPoll(start.job, j => jobSheet(`Updating ${a.name}`, j));
+  if (j.state === 'done') {
+    closeOnboarding();
+    toast(`${a.name} ${j.version ? 'updated to ' + j.version : 'updated'}`, 'success');
+    loadApps();
+  } else updateFailed(a, j);
+}
+
+function updateFailed(a, j) {
+  sheet(`<h2>${esc(a.name)} didn't update</h2>
+    <div class="notice" style="margin-top:12px">${icon('circle-alert')}<span class="grow" style="margin-left:8px">${esc(j.error || 'Something went wrong.')}</span></div>
+    <div class="btn-row" style="margin-top:6px">
+      ${j.kind === 'signature' ? `<button class="btn btn-danger" data-pkg="${esc(a.pkg)}" onclick="updateOne(this.dataset.pkg, true)">Replace it</button>` : ''}
+      <button class="btn btn-ghost" onclick="closeOnboarding()">Close</button></div>`);
+}
+
+async function updateAll() {
+  openOverlay();
+  jobSheet('Updating apps', { percent: 0 });
+  const start = await appsPost('/apps/update-all', { ip: currentIp });
+  if (!start.success) { updateFailed({ name: 'Your apps' }, { error: start.error }); return; }
+  const j = await jobPoll(start.job, j => jobSheet('Updating apps', j));
+  const res = j.results || [];
+  sheet(`<h2>${esc(j.step || 'Done')}</h2>
+    <div style="margin-top:10px">${res.map(r => `<div class="s-module"><span class="s-dot ${r.ok ? 'ok' : 'warn'}"></span>
+      <div class="grow"><div class="tune-title">${esc(r.name)}</div><div class="tune-sub">${r.ok ? 'Updated to ' + esc(r.version) : esc(r.error)}</div></div></div>`).join('')}</div>
+    <div class="btn-row" style="margin-top:14px"><button class="btn" onclick="closeOnboarding()">Done</button></div>`);
+  loadApps();
+}
+
+// The Store's Install button: the newest build for this TV, when Helm knows where it lives.
+async function installLatest(name, pkg) {
+  const key = name.replace(/\s/g, '_');
+  const btn = document.getElementById('install-' + key);
+  const wrap = document.getElementById('progress-wrap-' + key);
+  const bar = document.getElementById('progress-' + key);
+  const label = document.getElementById('progress-label-' + key);
+  btn.textContent = 'Starting...'; btn.disabled = true;
+  wrap.style.display = 'block';
+  const start = await appsPost('/apps/update', { ip: currentIp, pkg });
+  let j = start.success ? await jobPoll(start.job, j => { bar.style.width = (j.percent || 0) + '%'; label.textContent = j.step || ''; })
+    : { state: 'error', error: start.error };
+  if (j.state === 'done') {
+    bar.style.width = '100%'; label.textContent = '✓ Installed';
+    installedPackages.push(pkg);
+    toast(`${name} installed!`, 'success');
+    setTimeout(() => renderStore(), 1500);
+    offerNextStep(pkg);
+  } else {
+    bar.classList.add('failed'); label.textContent = 'Install failed';
+    toast(`${name} install failed: ${j.error || 'unknown error'}`, 'error');
+  }
+  setTimeout(() => { wrap.style.display = 'none'; bar.style.width = '0%'; bar.classList.remove('failed'); label.textContent = ''; }, 3000);
+  btn.textContent = currentIp ? 'Install' : 'Get'; btn.disabled = false;
+}
+
+// ---- Move to a new TV ----
+function fmtSize(b) {
+  if (!b) return '';
+  return b > 1e9 ? (b / 1e9).toFixed(1) + ' GB' : Math.max(1, Math.round(b / 1e6)) + ' MB';
+}
+
+async function moveSheet() {
+  if (!currentIp || isNoAdb()) { toast('Connect to an Android TV first', 'error'); return; }
+  openOverlay();
+  sheet(`<div class="loading">${icon('loader-circle', 'spin')}</div>`);
+  let d;
+  try { d = await (await fetch(`${API}/transfer/backups`)).json(); } catch (e) { d = { backups: [] }; }
+  const backups = d.backups || [];
+  window._backups = backups;
+  sheet(`
+    <h2>Move to a new TV</h2>
+    <p class="lead">Back up this TV's apps, TV Photos, Kodi setup and a few settings to this computer, then put them on another TV.</p>
+    <div class="card" style="margin-top:6px">
+      <div class="card-title-row">${icon('download')}Back up ${esc(currentName || 'this TV')}</div>
+      <p class="card-sub">Copies every app you added, exactly as it is now, plus TV Photos, Kodi's add-ons and sources, the screensaver and sleep settings.</p>
+      <div class="field-row" style="margin-top:12px"><input class="input" id="bk-name" value="${esc((currentName || 'My TV').split(' · ')[0])}" maxlength="60">
+      <button class="btn" onclick="startBackup()">Back up</button></div>
+    </div>
+    <div class="section-label">Put a backup on ${esc(currentName || 'this TV')}</div>
+    ${backups.length ? backups.map((b, i) => `<div class="s-module">
+      <div class="grow" style="min-width:0"><div class="tune-title">${esc(b.name)}</div>
+      <div class="tune-sub">${new Date(b.created * 1000).toLocaleDateString()} · ${b.apps.length} apps${b.photos ? ' · ' + b.photos + ' photos' : ''}${b.kodi ? ' · Kodi setup' : ''} · ${fmtSize(b.size)}</div></div>
+      <button class="btn btn-sm" onclick="restorePick(${i})">Restore</button>
+      <button class="btn btn-sm btn-ghost" title="Delete this backup" onclick="deleteBackup(${i})">${icon('trash-2')}</button></div>`).join('')
+      : `<p class="hint">No backups yet. Back up your old TV first, then connect the new one and come back here.</p>`}
+    <div class="info-box" style="margin-top:14px">${icon('info')}<span>Sign-ins inside apps (Netflix, YouTube…) don't move: Android keeps each app's data private. Kodi's setup does.</span></div>`);
+}
+
+async function startBackup() {
+  const name = document.getElementById('bk-name').value.trim();
+  jobSheet('Backing up', { percent: 0 });
+  const start = await appsPost('/transfer/backup', { ip: currentIp, name });
+  if (!start.success) { sheet(`<h2>Backup didn't start</h2><p class="lead">${esc(start.error)}</p>`); return; }
+  const j = await jobPoll(start.job, j => jobSheet('Backing up', j));
+  if (j.state !== 'done') {
+    sheet(`<h2>The backup didn't finish</h2><div class="notice">${icon('circle-alert')}<span class="grow" style="margin-left:8px">${esc(j.error || 'Something went wrong.')}</span></div>
+      <div class="btn-row"><button class="btn" onclick="moveSheet()">Back</button></div>`);
+    return;
+  }
+  sheet(`<h2>Backed up</h2>
+    <p class="lead">${j.apps} apps${j.photos ? ', ' + j.photos + ' TV Photos' : ''}${j.kodi ? ", and Kodi's setup" : ''} are saved on this computer.</p>
+    <div class="steps-box"><div class="eyebrow">Next</div>
+      <div class="ostep"><span class="ostep-num">1</span><span>Set up the new TV and turn on its developer options (Help shows how).</span></div>
+      <div class="ostep"><span class="ostep-num">2</span><span>Connect Helm to the new TV, then open <b>Move to a new TV</b> again and choose <b>Restore</b>.</span></div></div>
+    <div class="btn-row" style="margin-top:14px"><button class="btn" onclick="closeOnboarding()">Done</button></div>`);
+}
+
+async function deleteBackup(i) {
+  const b = window._backups[i];
+  if (!await askConfirm(`Delete "${b.name}"?`, 'This removes the backup from this computer. Your TVs are not changed.', 'Delete', true)) { moveSheet(); return; }
+  await appsPost('/transfer/delete', { id: b.id });
+  moveSheet();
+}
+
+function restorePick(i) {
+  const b = window._backups[i];
+  window._restore = b;
+  sheet(`
+    <h2>Restore "${esc(b.name)}"</h2>
+    <p class="lead">Onto ${esc(currentName || currentIp)}. Apps already here stay as they are.</p>
+    <div class="section-label">Apps</div>
+    <div class="rs-list">${b.apps.map(a => `<label class="s-module" style="cursor:pointer"><input type="checkbox" class="rs-app" value="${esc(a.pkg)}" checked>
+      <div class="grow" style="min-width:0"><div class="tune-title">${esc(a.label)}</div><div class="tune-sub">${esc(a.version || '')}${a.store ? ' · from the ' + esc(a.store) : ''} · ${fmtSize(a.size)}</div></div></label>`).join('')}</div>
+    <div class="section-label">And</div>
+    ${b.photos ? `<label class="s-module"><input type="checkbox" id="rs-photos" checked><div class="grow"><div class="tune-title">TV Photos</div><div class="tune-sub">${b.photos} photos and the slideshow settings</div></div></label>` : ''}
+    ${b.kodi ? `<label class="s-module"><input type="checkbox" id="rs-kodi" checked><div class="grow"><div class="tune-title">Kodi setup</div><div class="tune-sub">Add-ons, sources and settings${b.kodi.addons ? ' (' + b.kodi.addons + ' add-ons)' : ''}. Helm checks Kodi works with them, and puts Kodi back as it was if not.</div></div></label>` : ''}
+    ${b.settings ? `<label class="s-module"><input type="checkbox" id="rs-settings" checked><div class="grow"><div class="tune-title">TV settings</div><div class="tune-sub">Screensaver, sleep timer, animation speed</div></div></label>` : ''}
+    <div class="btn-row" style="margin-top:14px"><button class="btn" onclick="startRestore()">Restore</button><button class="btn btn-ghost" onclick="moveSheet()">Back</button></div>`);
+}
+
+async function startRestore() {
+  const b = window._restore;
+  const apps = [...document.querySelectorAll('.rs-app:checked')].map(x => x.value);
+  const opt = id => { const el = document.getElementById(id); return el ? el.checked : false; };
+  const body = { ip: currentIp, id: b.id, apps, photos: opt('rs-photos'), kodi: opt('rs-kodi'), settings: opt('rs-settings') };
+  jobSheet(`Restoring ${b.name}`, { percent: 0 });
+  const start = await appsPost('/transfer/restore', body);
+  if (!start.success) { sheet(`<h2>Restore didn't start</h2><p class="lead">${esc(start.error)}</p>`); return; }
+  const j = await jobPoll(start.job, j => jobSheet(`Restoring ${b.name}`, j));
+  const how = { copy: 'Installed', newest: 'Installed the newest build for this TV', already: 'Already on this TV' };
+  const rows = (j.results || []).map(r => `<div class="s-module"><span class="s-dot ${r.ok ? 'ok' : 'warn'}"></span>
+    <div class="grow"><div class="tune-title">${esc(r.name)}</div><div class="tune-sub">${r.ok ? how[r.how] || 'Installed' : esc(r.error || "Didn't install")}</div></div>
+    ${!r.ok && r.how === 'store' ? `<button class="btn btn-sm btn-outline" data-pkg="${esc(r.pkg)}" onclick="openStoreFor(this.dataset.pkg)">Get it</button>` : ''}</div>`).join('');
+  const extra = [];
+  if (j.photos) extra.push(j.photos.ok ? `TV Photos: ${j.photos.count} photos` : 'TV Photos: ' + j.photos.error);
+  if (j.kodi) extra.push(j.kodi.ok ? "Kodi: add-ons, sources and settings moved" : 'Kodi: ' + j.kodi.error);
+  if (j.settings && j.settings.length) extra.push('Settings: ' + j.settings.join(', '));
+  sheet(`<h2>${j.state === 'done' ? esc(j.step) : "The restore didn't finish"}</h2>
+    ${j.state !== 'done' ? `<div class="notice">${icon('circle-alert')}<span class="grow" style="margin-left:8px">${esc(j.error || '')}</span></div>` : ''}
+    <div style="margin-top:10px">${rows}</div>
+    ${extra.length ? `<div class="steps-box">${extra.map(e => `<div class="ostep"><span class="ostep-num">${icon('check')}</span><span>${esc(e)}</span></div>`).join('')}</div>` : ''}
+    <div class="btn-row" style="margin-top:14px"><button class="btn" onclick="closeOnboarding()">Done</button></div>`);
+  afterConnect();
+  loadApps();
+}
 
 // ---- start ----
 hydrateIcons();

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Helm Frame</string>
+    <string name="empty">No photos yet.\nAdd some from the Photos tab in Helm on your phone.</string>
+</resources>

@@ -5,7 +5,7 @@ a = Analysis(
     ['menubar.py'],
     pathex=[],
     binaries=[],
-    datas=[('ui', 'ui'), ('helm.icns', '.'), ('helm_icon.png', '.')],
+    datas=[('ui', 'ui'), ('helm.icns', '.'), ('helm_icon.png', '.'), ('HelmFrame.apk', '.'), ('samsung_ca', 'samsung_ca')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},

@@ -11,6 +11,14 @@ from flask import Flask, request, jsonify, send_from_directory
 from PIL import Image, ImageDraw
 import pystray
 import math
+import apkinfo
+import photos
+import samsung
+import lg
+import roku
+import tvcommon
+import tvapps
+import easyconnect
 
 # ── paths ──────────────────────────────────────────────────────────────────
 def resource(path):
@@ -94,6 +102,9 @@ def safe_ip(value):
     return value if _IP_RE.match(value) else None
 
 
+APP_INFO_CACHE = os.path.join(os.path.expanduser('~'), '.helm', 'appinfo')
+APP_INFO_LOCK = threading.Lock()
+
 app = Flask(__name__)
 
 def adb(ip, cmd):
@@ -170,14 +181,15 @@ def adb_route():
             # swap the APK being installed on the user's TV.
             with urllib.request.urlopen(install_url, timeout=120) as u, open(tmp, "wb") as out:
                 out.write(u.read())
-            result = subprocess.run(
-                [get_adb(), '-s', f'{safe}:5555', 'install', '-r', tmp],
-                capture_output=True, text=True, timeout=300
-            )
+            # Check it's really an app (or a split-APK bundle), install it,
+            # then confirm the TV actually has it before reporting success.
+            result = apkinfo.install_download(get_adb(), f'{safe}:5555', tmp)
             os.unlink(tmp)
-            return jsonify({'output': result.stdout + result.stderr, 'error': ''})
+            result.setdefault('output', '')
+            result.setdefault('error', '')
+            return jsonify(result)
         except Exception as e:
-            return jsonify({'output': '', 'error': str(e)})
+            return jsonify({'success': False, 'output': '', 'error': "Couldn't download the app: %s" % e})
     if command:
         ok, args, err = validate_adb_command(command)
         if not ok:
@@ -191,6 +203,60 @@ def adb_route():
         return jsonify({'error': 'Missing ip or cmd'}), 400
     output = adb(ip, cmd)
     return jsonify({'output': output, 'error': ''})
+
+@app.route('/app-info', methods=['GET'])
+def app_info_route():
+    """Real name, icon and TV banner for an app installed on the TV."""
+    ip = request.args.get('ip', '')
+    pkg = request.args.get('pkg', '')
+    if not safe_ip(ip) or not apkinfo.PKG_RE.match(pkg):
+        return jsonify({'error': 'invalid ip or package'}), 400
+    try:
+        with APP_INFO_LOCK:
+            info = apkinfo.get_app_info(get_adb(), f'{safe_ip(ip)}:5555', pkg, APP_INFO_CACHE)
+        return jsonify(info)
+    except apkinfo.ApkError as e:
+        return jsonify({'error': str(e)}), 404
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+# TV Photos (screensaver slideshow), see photos.py
+app.register_blueprint(photos.make_blueprint(
+    get_adb=get_adb,
+    frame_apk_path=lambda: resource('HelmFrame.apk'),
+    data_dir=os.path.join(os.path.expanduser('~'), '.helm', 'photos'),
+    valid_ip=lambda ip: bool(safe_ip(ip)),
+))
+
+# Samsung TVs (Tizen): remote, and app installs in developer mode. See samsung.py
+app.register_blueprint(samsung.make_blueprint(
+    local_ip=lambda: _local_ip(),
+    data_dir=os.path.join(os.path.expanduser('~'), '.helm', 'samsung'),
+    ca_dir=resource('samsung_ca'),
+    send_magic_packet=lambda mac, ip=None: send_magic_packet(mac, ip),
+))
+# LG TVs (webOS) and Rokus: remotes, and homebrew installs in Developer Mode. See lg.py and roku.py
+app.register_blueprint(lg.make_blueprint(
+    local_ip=lambda: _local_ip(),
+    data_dir=os.path.join(os.path.expanduser('~'), '.helm', 'lg'),
+    send_magic_packet=lambda mac, ip=None: send_magic_packet(mac, ip),
+))
+app.register_blueprint(roku.make_blueprint(
+    data_dir=os.path.join(os.path.expanduser('~'), '.helm', 'roku'),
+    send_magic_packet=lambda mac, ip=None: send_magic_packet(mac, ip),
+))
+# Easier connecting: find TVs by name, pair with just the code, reconnect after restarts. See easyconnect.py
+app.register_blueprint(easyconnect.make_blueprint(get_adb=get_adb))
+# App updates and "Move to a new TV" for Android TVs. See tvapps.py
+app.register_blueprint(tvapps.make_blueprint(
+    get_adb=get_adb,
+    data_dir=os.path.join(os.path.expanduser('~'), '.helm'),
+    valid_ip=lambda ip: bool(safe_ip(ip)),
+    frame_apk_path=lambda: resource('HelmFrame.apk'),
+    photos_dir=os.path.join(os.path.expanduser('~'), '.helm', 'photos'),
+))
+app.register_blueprint(tvcommon.make_identify_blueprint([
+    ('samsung', samsung.get_info), ('lg', lg.get_info), ('roku', roku.get_info)]))
 
 @app.route('/connect', methods=['POST'])
 def connect():
@@ -508,7 +574,7 @@ def make_icon():
 def open_ui(icon, item):
     webbrowser.open('http://localhost:5001')
 
-CURRENT_VERSION = '1.3.11'
+CURRENT_VERSION = '1.3.12'
 
 def do_update(download_url, icon):
     try:
